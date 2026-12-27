@@ -1364,9 +1364,9 @@ vg.userData.hitProxy=registerModel(vg,'train',1.1,1.3,3.4);
 // Additional paths connect the transport stops with the original pedestrian network.
 const roadSegments=[];
 const scholar=new T.Group();root.add(scholar);scholar.position.set(0,1.02,.3);
-// A photo-inspired personal avatar: short textured fringe, tapered sides, no glasses.
-const skin=mat('#e2b395'),suit=mat('#303f50'),hair=mat('#252727');
-const shirt=mat('#f5f1e7'),lapel=mat('#405064'),tie=mat('#69877f'),eyeWhite=mat('#fff8ed'),iris=mat('#3b332e'),lip=mat('#bc8779');
+// A photo-inspired personal avatar: tousled dark fringe, thin round glasses and a gentle smile.
+const skin=mat('#e2b395'),suit=mat('#3e4b56'),hair=mat('#252727');
+const shirt=mat('#f5f1e7'),lapel=mat('#53616b'),tie=mat('#69877f'),eyeWhite=mat('#fff8ed'),iris=mat('#3b332e'),lip=mat('#bc8779');
 box(.37,.46,.24,suit,scholar,0,.83,0);box(.14,.32,.025,shirt,scholar,0,.88,.132);
 for(const side of [-1,1]){
   const collar=box(.079,.09,.032,shirt,scholar,side*.045,1.025,.15);collar.rotation.z=side*.4;
@@ -1376,25 +1376,34 @@ box(.042,.20,.03,tie,scholar,0,.89,.166);ellipsoid(.027,tie,scholar,0,1.002,.166
 for(const y of [.74,.81])ellipsoid(.012,metal,scholar,.015,y,.139,1,1,.4);
 box(.065,.022,.022,shirt,scholar,-.125,.94,.145);
 cyl(.072,.076,.105,7,skin,scholar,0,1.105,0);
-ellipsoid(.215,skin,scholar,0,1.31,0,.95,1.12,.88);
-ellipsoid(.145,skin,scholar,0,1.19,.018,.88,.53,.93);
+ellipsoid(.215,skin,scholar,0,1.31,0,.99,1.10,.90);
+ellipsoid(.145,skin,scholar,0,1.19,.018,.96,.55,.94);
 for(const side of [-1,1])ellipsoid(.044,skin,scholar,side*.202,1.295,-.001,.48,1.0,.67);
-// A crisp, slightly uneven fringe and raised low-poly tufts follow the supplied portrait.
-const hairCap=mesh(new T.SphereGeometry(.218,12,5,0,Math.PI*2,0,Math.PI/2),hair,scholar,0,1.405,-.018);hairCap.scale.set(.97,.70,.91);
+// The new portrait has a fuller, tousled crown and an asymmetric layered fringe.
+const hairCap=mesh(new T.SphereGeometry(.218,12,5,0,Math.PI*2,0,Math.PI/2),hair,scholar,0,1.405,-.018);hairCap.scale.set(.99,.77,.94);
 for(const side of [-1,1])ellipsoid(.095,hair,scholar,side*.166,1.403,-.043,.39,.76,1.05);
 for(let i=0;i<9;i++){
-  const x=(i-4)*.037,tuft=ellipsoid(.049,hair,scholar,x,1.525+Math.sin(i*1.7)*.016,-.018+Math.cos(i*1.2)*.032,.75,.95,.9);tuft.rotation.z=(i-4)*.045;
-  const fringe=box(.036,.072+Math.sin(i*2)*.009,.042,hair,scholar,x,1.438,.148-Math.abs(x)*.13);fringe.rotation.z=(i-4)*.018;
+  const x=(i-4)*.037,tuft=ellipsoid(.052,hair,scholar,x,1.548+Math.sin(i*1.7)*.014,-.035+Math.cos(i*1.2)*.052,.94,.69,1.08);tuft.rotation.z=(i-4)*.045;
+  const fringe=box(.038,.095+Math.sin(i*1.8)*.021,.043,hair,scholar,x,1.44,.155-Math.abs(x)*.13);fringe.rotation.z=(i-4)*.035-.08;
 }
 for(const side of [-1,1]){
-  ellipsoid(.041,eyeWhite,scholar,side*.083,1.325,.175,1,.58,.34);
-  ellipsoid(.022,iris,scholar,side*.083,1.325,.189,.83,1,.33);
+  ellipsoid(.037,eyeWhite,scholar,side*.083,1.325,.175,1,.58,.34);
+  ellipsoid(.020,iris,scholar,side*.083,1.325,.189,.83,1,.33);
   ellipsoid(.008,eyeWhite,scholar,side*.083-.006,1.333,.197,.7,.8,.3);
   beam([side*.048,1.372,.174],[side*.129,1.377,.155],.012,hair,scholar);
 }
 ellipsoid(.033,skin,scholar,0,1.278,.198,.68,1.02,.91);
-beam([-.066,1.213,.172],[0,1.204,.184],.009,lip,scholar);beam([0,1.204,.184],[.066,1.213,.172],.009,lip,scholar);
-scholar.userData.portraitFeatures={shortTexturedHair:true,glasses:false,suit:true,smile:true};
+beam([-.058,1.211,.179],[0,1.205,.19],.008,lip,scholar);beam([0,1.205,.19],[.058,1.211,.179],.008,lip,scholar);
+// Fine silver circular frames, bridge and temple arms reproduce the new reference.
+const portraitFrames=new T.MeshStandardMaterial({color:'#b8b9ad',metalness:.50,roughness:.40,flatShading:true});
+const portraitLenses=new T.MeshStandardMaterial({color:'#dce9dc',transparent:true,opacity:.055,depthWrite:false,roughness:.15,side:T.DoubleSide});
+for(const side of [-1,1]){
+  mesh(new T.TorusGeometry(.073,.006,5,24),portraitFrames,scholar,side*.084,1.326,.207);
+  const lens=mesh(new T.CircleGeometry(.067,24),portraitLenses,scholar,side*.084,1.326,.207);lens.castShadow=false;lens.receiveShadow=false;
+  beam([side*.153,1.341,.204],[side*.202,1.346,.018],.0045,portraitFrames,scholar);
+}
+beam([-.013,1.338,.208],[.013,1.338,.208],.005,portraitFrames,scholar);
+scholar.userData.portraitFeatures={reference:'new-portrait',tousledDarkHair:true,roundGlasses:true,suit:true,smile:true};
 const limbs=[];for(let x of [-.11,.11]){let l=new T.Group();scholar.add(l);l.position.set(x,.6,0);box(.115,.38,.13,suit,l,0,-.19,0);box(.14,.09,.24,tyre,l,0,-.41,.035);limbs.push(l)}for(let x of [-.25,.25]){let a=new T.Group();scholar.add(a);a.position.set(x,1,0);box(.11,.33,.14,suit,a,0,-.15,0);ellipsoid(.07,skin,a,0,-.35,0);limbs.push(a)}box(.075,.29,.24,M.orange,scholar,.31,.72,.08);box(.08,.24,.19,M.cream,scholar,.315,.72,.08);
 registerModel(scholar,'contact',.8,1.7,.8);
 // A second visitor links directly to active-travel and sidewalk research.
