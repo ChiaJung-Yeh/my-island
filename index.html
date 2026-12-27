@@ -1021,12 +1021,26 @@ body.destinations-open .intro{z-index:8}.building-drawer.is-open{transform:trans
 .intro .building-drawer .nav{position:static;display:grid;grid-template-columns:1fr;gap:3px;margin:0;padding:5px 16px 14px;max-height:65dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}.intro .building-drawer .nav button{width:100%;min-height:49px;flex-direction:row;text-align:left;justify-content:flex-start;gap:13px;padding:8px 11px;background:#ffffff59;border-color:#d3dfd066;backdrop-filter:none}.intro .building-drawer .nav .num{width:28px;height:28px;font-size:11px}.intro .building-drawer .nav strong{font-size:14px}.intro .building-drawer .nav small{font-size:10px;margin-top:2px}.intro .building-drawer .nav .arrow{display:block;margin-left:auto}.intro .building-drawer .nav button:hover{transform:none;background:#e3ebd8}
 .bottom{bottom:calc(54px + env(safe-area-inset-bottom))}.mode-dock{bottom:calc(105px + env(safe-area-inset-bottom))}#world{bottom:calc(178px + env(safe-area-inset-bottom))}body.panel-open .building-drawer{visibility:hidden}
 }
+
+/* Full-height canvas and a bottom-aligned research dock keep the island in focus. */
+@media(min-width:641px){
+#world{top:0;bottom:0}.mode-dock{left:320px;right:12px;bottom:18px}.mode-dock>div{max-width:100%;overflow-x:auto;scrollbar-width:thin}.mode-dock button{flex-shrink:0}
+.bottom{display:contents}.bottom .music-controls{position:fixed;left:36px;bottom:20px;z-index:5}.bottom .controls{position:fixed;right:25px;bottom:91px;z-index:5}
+}
+@media(min-width:641px) and (max-width:1000px){.mode-dock{left:285px;right:8px}}
+@media(min-width:1500px){.mode-dock{left:365px}}
+@media(min-width:1200px){body.panel-open .mode-dock{right:483px}}
+@media(max-width:640px){#world{top:0;bottom:calc(44px + env(safe-area-inset-bottom))}.intro h1{margin-bottom:0}.mode-dock{bottom:calc(101px + env(safe-area-inset-bottom))}}
+
+/* A single symbol-only toolbar floats at the upper right on every screen. */
+.bottom{display:contents}.bottom .island-toolbar{position:fixed;top:81px;right:25px;bottom:auto;z-index:6;align-items:center;padding:5px;gap:4px;border-radius:28px}.island-toolbar button{display:grid;place-items:center;flex-shrink:0}.island-toolbar svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.island-toolbar input{width:60px;height:27px;accent-color:#476f60;margin:0 8px 0 0;cursor:pointer}.island-toolbar #music-toggle{margin-left:3px;border-left:1px solid #c6d5c7;border-radius:0 50% 50% 0}.compass{display:none}
+@media(max-width:640px){.bottom .island-toolbar{top:72px;right:10px;flex-direction:column;padding:4px;gap:2px;border-radius:23px}.island-toolbar button{width:29px;height:29px}.island-toolbar input{width:27px;height:22px;margin:1px 0 3px}.island-toolbar #music-toggle{border-left:0;border-top:1px solid #c6d5c7;border-radius:0 0 50% 50%;margin-left:0;padding-top:3px}.mode-dock{bottom:calc(54px + env(safe-area-inset-bottom))}.intro{right:52px}.intro h1{font-size:27px}}
 </style>
 </head>
 <body>
 <div id="world" aria-label="Interactive low-poly island. Drag to orbit, scroll or pinch to zoom. Use the navigation buttons to explore each building."></div>
 <header class="topbar"><a class="brand no-underline text-ink" href="#" id="brand-home" aria-label="Robert Yeh, return to island overview"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="16" rx="3"/><path d="M5 11h14M12 3v8M8 15h1m6 0h1M7 19v3m10-3v3"/></svg></span><span><strong><span class="chinese-name">葉家榮</span> CHIA-JUNG (ROBERT) YEH</strong><small>Transport researcher</small></span></a><div class="top-right"><a class="contact" href="mailto:chia-jung.yeh@sydney.edu.au">Let’s connect ↗</a></div></header>
-<main class="intro"><div class="eyebrow">A little island. A world of connections.</div><h1>Better journeys.<br> <em>Shared futures.</em></h1><p>I explore how data, people and places connect — building more accessible and sustainable transport systems.</p><section class="building-drawer" id="building-drawer" aria-label="Island destinations"><button class="drawer-handle" id="drawer-handle" type="button" aria-expanded="false" aria-controls="building-list"><span class="drawer-grip" aria-hidden="true"></span><span>Explore the island</span><span class="drawer-chevron" aria-hidden="true">⌃</span></button><nav class="nav" id="building-list" aria-label="Explore the island">
+<main class="intro"><div class="eyebrow">A little island. A world of connections.</div><h1>Better journeys.<br> <em>Shared futures.</em></h1><section class="building-drawer" id="building-drawer" aria-label="Island destinations"><button class="drawer-handle" id="drawer-handle" type="button" aria-expanded="false" aria-controls="building-list"><span class="drawer-grip" aria-hidden="true"></span><span>Explore the island</span><span class="drawer-chevron" aria-hidden="true">⌃</span></button><nav class="nav" id="building-list" aria-label="Explore the island">
 <button data-place="lighthouse" aria-controls="detail" aria-expanded="false"><span class="num">01</span><span><strong>The Lighthouse</strong><small>Education & experience</small></span><span class="arrow">↗</span></button>
 <button data-place="studio" aria-controls="detail" aria-expanded="false"><span class="num">02</span><span><strong>The Studio</strong><small>Research projects</small></span><span class="arrow">↗</span></button>
 <button data-place="gallery" aria-controls="detail" aria-expanded="false"><span class="num">03</span><span><strong>The Gallery</strong><small>Publications</small></span><span class="arrow">↗</span></button>
@@ -1034,7 +1048,7 @@ body.destinations-open .intro{z-index:8}.building-drawer.is-open{transform:trans
 <div class="labels" id="labels" aria-label="Island landmarks"><svg id="label-connectors" aria-hidden="true"></svg></div><div class="landmark transport-tooltip" id="transport-tooltip" hidden></div><div class="compass" aria-hidden="true"><i id="compass-arrow">⌖</i></div>
 <div class="scene-title"><div class="line"></div><p>An island of ideas.</p><small>Five places to get to know my work</small></div><div class="island-caption">Connected by curiosity · Driven by purpose</div>
 <nav class="mode-dock" aria-label="Explore research by transport mode"><span class="dock-title">RESEARCH IN MOTION</span><div><button data-place="bicycle" aria-controls="detail" aria-expanded="false" aria-label="Explore Bike research"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 5-10 5 10H5m5-10h4m1 10 3-13h3"/></svg><span>Bike</span></button><button data-place="train" aria-controls="detail" aria-expanded="false" aria-label="Explore Rail research"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="16" rx="3"/><path d="M5 10h14M12 2v8m-5 12 3-4m7 4-3-4"/><path d="M8 14h1m6 0h1"/></svg><span>Rail</span></button><button data-place="bus" aria-controls="detail" aria-expanded="false" aria-label="Explore Bus research"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="16" rx="3"/><path d="M3 11h18M12 3v8M6 19v3m12-3v3m-12-7h2m8 0h2"/></svg><span>Bus</span></button><button data-place="drt" aria-controls="detail" aria-expanded="false" aria-label="Explore On-demand Transport research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12l6 7v6H3V6m12 0v7h6M3 12h12"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg><span>DRT</span></button><button data-place="car" aria-controls="detail" aria-expanded="false" aria-label="Explore Road safety research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 3-6h12l3 6v8H3v-8m0 0h18M6 19v3m12-3v3m-12-7h2m8 0h2"/></svg><span>Road safety</span></button><button data-place="activeTravel" aria-controls="detail" aria-expanded="false" aria-label="Explore walking and sidewalk research"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m9 21 3-7 4 7M6 12l4-5 4 3 5 2m-9-5 2 7"/></svg><span>Walking</span></button><button data-place="tourism" aria-controls="detail" aria-expanded="false" aria-label="Explore travel and tourism research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 21 7-14 4 7 3-9 6 16H2m3-1h14M7 16h5M15 10h3"/></svg><span>Travel</span></button></div></nav>
-<footer class="bottom"><div class="music-controls" role="group" aria-label="Island background music"><button id="music-toggle" class="music-toggle" type="button" aria-label="Play island music" aria-pressed="false" title="Play island music"><svg id="music-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span class="music-label" id="music-label">Island music</span></button><label class="sr-only" for="music-volume">Music volume</label><input id="music-volume" type="range" min="0" max="100" value="30" step="1" aria-label="Music volume" title="Music volume"></div><div class="controls" aria-label="Island view controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="motion" aria-label="Pause ambient animation" aria-pressed="false">Ⅱ</button><button id="pan-mode" aria-label="Pan view" aria-pressed="false" title="Toggle pan mode">✥</button><button class="home" id="reset">↺ &nbsp; Reset view</button></div></footer>
+<footer class="bottom"><div class="controls island-toolbar" role="group" aria-label="Island and music controls"><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button id="motion" aria-label="Pause ambient animation" aria-pressed="false" title="Pause ambient animation">Ⅱ</button><button id="pan-mode" aria-label="Pan view" aria-pressed="false" title="Toggle pan mode">✥</button><button id="reset" aria-label="Reset view" title="Reset view">↺</button><button id="music-toggle" type="button" aria-label="Play island music" aria-pressed="false" title="Play island music"><svg id="music-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span class="sr-only" id="music-label">Island music</span></button><label class="sr-only" for="music-volume">Music volume</label><input id="music-volume" type="range" min="0" max="100" value="30" step="1" aria-label="Music volume" title="Music volume"></div></footer>
 <aside class="panel" id="detail" role="dialog" aria-modal="false" aria-labelledby="panel-title" inert><div class="panel-head"><div class="eyebrow" id="panel-kicker"></div><h2 id="panel-title" tabindex="-1"></h2><p id="panel-subtitle"></p><button class="close" id="close" aria-label="Close detail panel">×</button></div><div class="panel-body" id="panel-body"></div><div class="panel-foot"><span>CHIA-JUNG (ROBERT) YEH</span><button id="next">Next stop →</button></div></aside>
 <div class="loader" id="loader" role="status"><h2>A little island of ideas.</h2><p>PREPARING YOUR JOURNEY…</p></div><div class="sr-only" id="announcement" aria-live="polite"></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -1372,8 +1386,13 @@ function distanceToSegment(x,z,a,b){let dx=b[0]-a[0],dz=b[1]-a[1],f=T.MathUtils.
 const roadMaterial=mat('#a3ae9c'),roadEdge=mat('#eee0bb'),cycleMaterial=mat('#a4bba0'),railY=3.3,platformY=railY+.4;
 function ringRoad(rx,rz,inner,outer,material,y=1.01,z=0){const geo=new T.RingGeometry(inner,outer,128);geo.rotateX(-Math.PI/2);const road=mesh(geo,material,root,0,y,z);road.scale.set(rx,1,rz);road.castShadow=false;return road}
 function ribbon(route,width,y,material,{depth=0,samples=144}={}){const rows=[],vertices=[];for(let i=0;i<=samples;i++){const p=route.pose(route.length*i/samples),nx=-p.tz,nz=p.tx;rows.push([[p.x+nx*width/2,y,p.z+nz*width/2],[p.x-nx*width/2,y,p.z-nz*width/2]])}const tri=(a,b,c)=>vertices.push(...a,...b,...c);for(let i=0;i<samples;i++){const [a,b]=rows[i],[c,d]=rows[i+1];tri(a,c,b);tri(b,c,d);if(depth){const ab=[a[0],y-depth,a[2]],bb=[b[0],y-depth,b[2]],cb=[c[0],y-depth,c[2]],db=[d[0],y-depth,d[2]];tri(a,ab,c);tri(c,ab,cb);tri(b,d,bb);tri(d,db,bb);tri(ab,bb,cb);tri(bb,db,cb)}}if(depth&&!route.closed){for(let row of [rows[0],rows[rows.length-1]]){const [a,b]=row,c=[a[0],y-depth,a[2]],d=[b[0],y-depth,b[2]];tri(a,b,c);tri(b,d,c)}}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.computeVertexNormals();const road=mesh(geo,material);road.castShadow=!!depth;return road;}
-const railRoute=new PlanarRoute(u=>{const a=-Math.PI+u*Math.PI;return{x:7.7*Math.cos(a),z:6*Math.sin(a)}});
-const railStations=[{id:'west',u:.1,outside:true},{id:'north',u:.5,outside:true},{id:'interchange',u:.9,outside:false}].map(s=>({...s,distance:railRoute.distanceAtParameter(s.u)}));
+// The west approach runs parallel to the old street, behind the tea house.
+const railRoute=new PlanarRoute(u=>{
+  if(u<=.2)return {x:-16+25*u,z:-4.75};
+  if(u<.6){const t=(u-.2)/.4,v=1-t;return {x:-11*v*v*v-3*7.7*v*v*t-3*3.5*v*t*t,z:-4.75*(v*v*v+3*v*v*t)-6*(3*v*t*t+t*t*t)}}
+  const a=-Math.PI/2+(u-.6)/.4*Math.PI/2;return {x:7.7*Math.cos(a),z:6*Math.sin(a)};
+});
+const railStations=[{id:'west',u:.1,outside:false},{id:'north',u:.6,outside:true},{id:'interchange',u:.92,outside:false}].map(s=>({...s,distance:railRoute.distanceAtParameter(s.u)}));
 const busPoints=[[6.95,0],[7.6,2.0]];for(let a=.45;a<Math.PI-.45;a+=.24)busPoints.push([8.8*Math.cos(a),7.1*Math.sin(a)]);busPoints.push([-9.4,2],[-10.55,.65],[-10.55,-.65],[-9.4,-2]);for(let a=Math.PI+.45;a<Math.PI*2-.45;a+=.24)busPoints.push([8.8*Math.cos(a),7.1*Math.sin(a)]);busPoints.push([7.6,-2]);
 const busRoute=catmullRoute(busPoints,true),busBranch=catmullRoute([[8.35,-3.15],[7.6,-2],[6.95,0],[7.6,2],[8.35,3.15]]),westBusBranch=catmullRoute([[-8.35,3.15],[-9.4,2],[-10.55,.65],[-10.55,-.65],[-9.4,-2],[-8.35,-3.15]]);
 const shuttleNodes={central:[0,0],east:[2.2,0],west:[-2.2,0],interchange:[4.5,0],lighthouse:[-2.2,-1.3],gallery:[-2.2,1.1],hall:[2.2,1.1],studio:[2.2,-1.3],lab:[0,-1.65]},shuttleEdges=[['central','east'],['central','west'],['east','interchange'],['east','studio'],['east','hall'],['west','lighthouse'],['west','gallery'],['central','lab']],shuttleStopIds=['interchange','lighthouse','studio','gallery','hall','lab'];
@@ -1409,13 +1428,24 @@ ribbon(railRoute,1.28,railY,M.cream,{depth:.19,samples:160});
 class RailTube extends T.Curve{constructor(offset){super();this.offset=offset}getPoint(u,out=new T.Vector3()){const p=railRoute.pose(railRoute.length*u);return out.set(p.x-p.tz*this.offset,railY+.065,p.z+p.tx*this.offset)}}
 for(let side of [-1,1])mesh(new T.TubeGeometry(new RailTube(side*.32),180,.025,5,false),metal);
 for(let d=0;d<=railRoute.length;d+=.24){const p=railRoute.pose(d),sleeper=box(.96,.04,.1,M.wood,root,p.x,railY+.015,p.z);sleeper.rotation.y=Math.atan2(p.tx,p.tz)}
+// Braced buffer stops terminate both ends of the railway beyond the stopping positions.
+const railBuffers=[];
+for(const end of [0,1]){
+  const p=railRoute.pose(end?railRoute.length-.10:.10),g=new T.Group();root.add(g);g.position.set(p.x,railY,p.z);g.rotation.y=Math.atan2(p.tx,p.tz);const inward=end?-1:1,outward=-inward;
+  box(1.28,.18,.64,M.cream,g,0,-.09,outward*.17);
+  for(const x of [-.32,.32]){box(.10,.48,.12,M.dark,g,x,.24,0);beam([x,.40,0],[x,.07,outward*.43],.065,M.dark,g);box(.19,.06,.55,M.wood,g,x,.025,outward*.19);}
+  box(1.04,.18,.15,M.cream,g,0,.43,0);
+  for(let i=0;i<7;i++){const stripe=box(.073,.17,.012,i%2?M.cream:M.orange,g,-.43+i*.143,.43,inward*.083);stripe.rotation.z=-.28;}
+  for(const x of [-.27,.27]){const pad=cyl(.075,.075,.065,8,M.dark,g,x,.43,inward*.12);pad.rotation.x=Math.PI/2;}
+  railBuffers.push({x:p.x,z:p.z,inset:.1,width:1.04});
+}
 // Piers stand on landscape or interchange paving, never on a vehicle lane.
-const bridgeSupports=[],supportDefs=[{x:-6,z:.6,u:.02},{x:-2.8,z:-3.6,u:.28},{x:-2.1,z:-4.35,u:.45},{x:2.1,z:-4.35,u:.61},{x:6.12,z:-.95,u:.98},{x:6.12,z:.95,u:1}];
+const bridgeSupports=[],supportDefs=[{x:-15.6,z:-5.1,u:.016},{x:-11.6,z:-5.55,u:.176},{x:-6,z:-2.9,u:.38},{x:-2.8,z:-3.6,u:.49},{x:-2.1,z:-4.35,u:.56},{x:2.1,z:-4.35,u:.688},{x:6.12,z:-.95,u:.984},{x:6.12,z:.95,u:1}];
 function pier(x,z,top=railY-.13,base=.98,width=.22){const height=top-base;box(width,height,width,M.cream,root,x,base+height/2,z);box(.4,.1,.4,M.sand,root,x,base+.025,z);bridgeSupports.push({x,z,halfWidth:.2});}
 for(const s of supportDefs){pier(s.x,s.z);const p=railRoute.pose(railRoute.length*s.u),dx=p.x-s.x,dz=p.z-s.z,cap=box(.3,.18,Math.hypot(dx,dz)+.45,M.cream,root,(p.x+s.x)/2,railY-.17,(p.z+s.z)/2);cap.rotation.y=Math.atan2(dx,dz)}
 // Platforms share an architectural kit with the interchanges: sage roofs, ivory paving and amber tactile edges.
 function transitBadge(parent,kind,x,y,z){const g=new T.Group();parent.add(g);g.position.set(x,y,z);box(.28,.33,.035,M.dark,g);box(.19,.11,.045,M.cream,g,0,.045,.025);for(let xx of [-.065,.065])ellipsoid(.025,M.cream,g,xx,-.085,.03,1,1,.35);if(kind==='rail')box(.02,.11,.05,M.dark,g,0,.045,.05);return g}
-for(const s of railStations){const p=railRoute.pose(s.distance),sign=s.outside?-1:1,offset=1.22,nx=-p.tz,nz=p.tx,platform=new T.Group();root.add(platform);s.platform={x:p.x+nx*offset*sign,z:p.z+nz*offset*sign};platform.position.set(s.platform.x,platformY,s.platform.z);platform.rotation.y=Math.atan2(p.tx,p.tz);box(1.02,.16,4.2,M.cream,platform,0,-.08,0);box(.065,.018,3.95,M.orange,platform,-sign*.43,.014,0);for(let zz=-1.85;zz<2;zz+=.17)for(let xx of [-sign*.31,-sign*.39])cyl(.014,.014,.012,5,M.sand,platform,xx,.035,zz);for(let xx of [-.39,.39])for(let zz of [-1.6,1.6])box(.045,1.7,.045,M.dark,platform,xx,.86,zz);box(1.18,.09,4.35,M.blue,platform,0,1.75,0);for(let zz of [-1.2,1.2])box(.24,.07,.55,M.wood,platform,sign*.22,.4,zz);transitBadge(platform,'rail',0,.7,1.77);for(let z of [-2.02,2.02])box(.88,.32,.035,M.dark,platform,0,.17,z)}
+for(const s of railStations){const p=railRoute.pose(s.distance),sign=s.outside?-1:1,offset=1.22,nx=-p.tz,nz=p.tx,platform=new T.Group();root.add(platform);s.platform={x:p.x+nx*offset*sign,z:p.z+nz*offset*sign};s.model=platform;platform.position.set(s.platform.x,platformY,s.platform.z);platform.rotation.y=Math.atan2(p.tx,p.tz);box(1.02,.16,4.2,M.cream,platform,0,-.08,0);box(.065,.018,3.95,M.orange,platform,sign*.43,.014,0);for(let zz=-1.85;zz<2;zz+=.17)for(let xx of [sign*.31,sign*.39])cyl(.014,.014,.012,5,M.sand,platform,xx,.035,zz);for(let xx of [-.39,.39])for(let zz of [-1.6,1.6])box(.045,1.7,.045,M.dark,platform,xx,.86,zz);box(1.18,.09,4.35,s.id==='west'?M.roof:M.blue,platform,0,1.75,0);for(let zz of [-1.2,1.2])box(.24,.07,.55,M.wood,platform,sign*.22,.4,zz);transitBadge(platform,'rail',0,.7,1.77);for(let z of [-2.02,2.02])box(.88,.32,.035,M.dark,platform,0,.17,z)}
 function footbridge(points,width=.68){for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),nx=dz/len,nz=-dx/len,deck=box(width,.13,len+width*.22,M.cream,root,(a[0]+b[0])/2,platformY-.065,(a[1]+b[1])/2);deck.rotation.y=Math.atan2(dx,dz);for(let side of [-1,1]){beam([a[0]+nx*width*.5*side,platformY+.4,a[1]+nz*width*.5*side],[b[0]+nx*width*.5*side,platformY+.4,b[1]+nz*width*.5*side],.022,M.dark,root);for(let t=0;t<=len;t+=.32)cyl(.016,.016,.4,5,M.dark,root,a[0]+dx*t/len+nx*width*.5*side,platformY+.2,a[1]+dz*t/len+nz*width*.5*side)}}}
 // Flight of twelve even risers with continuous rails and level, unobstructed landings.
 function staircase(x,startZ,endZ,ground=1.11,top=platformY,width=.72){const n=14,dz=(endZ-startZ)/n;for(let i=0;i<n;i++){const h=(i+1)*(top-ground)/n;box(width,h,Math.abs(dz)+.012,M.cream,root,x,ground+h/2,startZ+(i+.5)*dz);box(width-.06,.012,.035,M.sand,root,x,ground+h+.007,startZ+(i+1)*dz-.025*Math.sign(dz))}for(let side of [-1,1]){const xx=x+side*(width*.5+.035);beam([xx,ground+.41,startZ],[xx,top+.41,endZ],.022,M.dark,root);for(let i=0;i<=n;i+=2)cyl(.017,.017,.4,5,M.dark,root,xx,ground+(top-ground)*i/n+.2,startZ+dz*i)}box(width+.18,.08,.55,M.cream,root,x,ground-.04,startZ-.22*Math.sign(dz));box(width+.18,.13,.6,M.cream,root,x,top-.065,endZ+.22*Math.sign(dz))}
@@ -1447,7 +1477,7 @@ function updateTraffic(dt){const westBus=busRoute.pose(busService.distance),west
   if(canMove('car'))carDistance-=dt*1.04;const ap=carRoute.pose(carDistance),car=vehicleGroups.car;car.position.x=ap.x;car.position.z=ap.z;car.rotation.y=Math.atan2(-ap.tx,-ap.tz);
   for(const [id,g] of Object.entries(vehicleGroups)){const p=experiences[id];p.position[0]=g.position.x;p.position[2]=g.position.z;if(id!=='train'&&id!=='bicycle'&&canMove(id)){const speed=id==='bus'?busService.speed:id==='drt'?shuttleService.speed:1.04;for(const w of g.userData.wheels||[])w.rotateY(dt*speed*3)}}
 }
-function transitSnapshot(){return {train:trainService.snapshot(),bus:busService.snapshot(),shuttle:shuttleService.snapshot(),stations:railStations.map(s=>({id:s.id,x:+railRoute.pose(s.distance).x.toFixed(3),z:+railRoute.pose(s.distance).z.toFixed(3)})),supports:supportClearances.map(p=>({...p,clearance:+p.clearance.toFixed(3)})),shuttleStops:shuttleStopIds,walkways:pedestrianSegments,crossings,rider:true,minimumOverhead:railY-.26,highestGroundVehicle:2.73};}
+function transitSnapshot(){return {buffers:railBuffers,train:trainService.snapshot(),bus:busService.snapshot(),shuttle:shuttleService.snapshot(),stations:railStations.map(s=>({id:s.id,x:+railRoute.pose(s.distance).x.toFixed(3),z:+railRoute.pose(s.distance).z.toFixed(3),platform:{...s.platform,y:platformY,yaw:s.model.rotation.y}})),supports:supportClearances.map(p=>({...p,clearance:+p.clearance.toFixed(3)})),shuttleStops:shuttleStopIds,walkways:pedestrianSegments,crossings,rider:true,minimumOverhead:railY-.26,highestGroundVehicle:2.73};}
 function onRoad(x,z){const outer=Math.hypot(x/9.2,z/7.6);return z< -8.3&&Math.abs(x)<5.5||Math.abs(x)<1.7&&z>5.2||outer>.86&&outer<1.14||routeDistance(bikeRoute,x,z)<.65||routeDistance(busBranch,x,z)<.85||routeDistance(westBusBranch,x,z)<.85||shuttleRoads.some(r=>routeDistance(r,x,z)<1.0)||roadSegments.some(([a,b])=>distanceToSegment(x,z,a,b)<.65)||routeDistance(railRoute,x,z)<1.6||x>4.9&&x<6.7&&z>-2&&z<2||x<-8.7||Math.abs(x)<1.6&&z>-.8&&z<3.2;}
 // A Jiufen-inspired destination on the far-west edge, outside the island's coastal circuit.
 const hillside=new T.Group();root.add(hillside);hillside.userData.place='tourism';
@@ -1455,12 +1485,24 @@ const hillStone=mat('#b5ad8a'),hillPlaster=mat('#d8bb87'),lanternRed=mat('#b75d4
 let rock=cyl(3.7,2.7,2.4,11,M.soil,hillside,-11.8,-.7,-.2);rock.scale.z=1.12;
 let shore=cyl(4.05,4.2,.24,11,M.sand,hillside,-11.8,.74,-.2);shore.scale.z=1.12;
 let grass=cyl(3.45,3.65,.32,11,M.grass,hillside,-11.8,.77,-.2);grass.scale.z=1.12;
-// Retaining walls leave the eastern stair and bus forecourt completely open.
-for(const [z,top,depth] of [[1.5,1.45,1.5],[.15,2.15,1.25],[-1.35,3.7,1.9]]){
-  box(2.55,top-.94,depth,hillStone,hillside,-13.55,(top+.94)/2,z);
-  box(2.62,.07,depth+.08,M.sand,hillside,-13.55,top+.035,z);
-  for(let y=1.08;y<top;y+=.23)box(2.52,.012,.018,M.soil,hillside,-13.55,y,z+depth/2+.012);
-  for(let x=-14.7;x<-12.3;x+=.39)box(.014,Math.max(.01,top-.98),.02,M.soil,hillside,x,(top+.98)/2,z+depth/2+.013);
+// A continuous, faceted mountain replaces stacked rectangular retaining blocks.
+const mountainGroup=new T.Group();hillside.add(mountainGroup);
+const mountainPalette=['#839a65','#91a772','#a1ac79','#a7a37e','#91927b','#b2a98b'];
+function mountainSurface(rings,segments=16){
+  const vertices=[],colors=[],palette=mountainPalette.map(c=>new T.Color(c));
+  const triangle=(a,b,c,tone)=>{vertices.push(...a,...b,...c);for(let i=0;i<3;i++)colors.push(...palette[tone%palette.length].toArray());};
+  const rows=rings.map((r,j)=>Array.from({length:segments},(_,i)=>{const a=i/segments*Math.PI*2,w=1+Math.sin(i*2.7+j*.6)*.055;return[r[0]+Math.cos(a)*r[3]*w,r[2]+(j===rings.length-1?0:Math.sin(i*1.9+j)*.075),r[1]+Math.sin(a)*r[4]*w]}));
+  for(let j=0;j<rows.length-1;j++)for(let i=0;i<segments;i++){const n=(i+1)%segments,tone=(i*3+j*2)%11;triangle(rows[j][i],rows[j+1][i],rows[j][n],tone<7?tone%3:3+tone%3);triangle(rows[j][n],rows[j+1][i],rows[j+1][n],(tone+1)<7?(tone+1)%3:3+tone%3);}
+  const top=rings[rings.length-1],center=[top[0],top[2],top[1]];for(let i=0;i<segments;i++)triangle(rows[rows.length-1][i],center,rows[rows.length-1][(i+1)%segments],1);
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();return mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true,side:T.DoubleSide}),mountainGroup);
+}
+mountainSurface([[-13.35,.12,.96,2.25,2.95],[-13.48,.25,1.46,2.03,2.0],[-13.48,-.15,1.46,1.93,1.15],[-13.5,-.15,2.16,1.85,.95],[-13.5,-.55,2.16,1.7,.55],[-13.48,-1.62,3.69,1.5,.95]],18);
+// Broken western ridgelines create a mountain silhouette around the old street.
+mountainSurface([[-14.9,-.15,.98,.8,1.75],[-15.03,-.6,2.4,.67,1.21],[-15.02,-.93,3.63,.47,.72],[-14.92,-1.1,4.88,.10,.15]],9);
+mountainSurface([[-14.6,-2.23,1.0,.81,.92],[-14.73,-2.35,2.7,.62,.63],[-14.82,-2.30,4.26,.13,.17]],8);
+// Only narrow local foundations remain beneath houses and pedestrian landings.
+for(const [x,z,w,d,y] of [[-13.8,.30,1.08,.98,2.19],[-12.85,.39,.95,1.04,2.19],[-13.85,1.4,.94,1.02,1.49],[-12.95,1.5,1.14,.98,1.49]]){
+  box(w,.10,d,hillStone,hillside,x,y-.055,z);box(w+.05,.035,d+.04,M.sand,hillside,x,y+.012,z);
 }
 const warmWindow=new T.MeshStandardMaterial({color:'#e8be72',emissive:'#a76c29',emissiveIntensity:.2,roughness:.8,flatShading:true}),teaTimber=mat('#695945'),teaJade=mat('#64897d'),roofTile=mat('#945642');
 function lantern(x,y,z,parent=hillside,size=1){const g=new T.Group();parent.add(g);g.position.set(x,y,z);g.scale.setScalar(size);beam([0,.15,0],[0,.32,0],.009,M.dark,g);ellipsoid(.105,lanternRed,g,0,0,0,.9,1.3,.9);for(const yy of [-.135,.135])cyl(.039,.045,.025,8,M.orange,g,0,yy,0);for(const xx of [-.055,.055])beam([xx,-.095,.057],[xx,.095,.057],.006,M.orange,g);box(.014,.105,.014,M.orange,g,0,-.205,0);return g}
@@ -1474,7 +1516,7 @@ for(let floor=0;floor<3;floor++){const w=1.93-floor*.12,d=1.3-floor*.1,y=floor*.
 // Tea service, stools and planted pots reward close-up exploration.
 for(const z of [-.3,.32]){cyl(.12,.09,.035,10,M.wood,teaHouse,1.12,.3,z);cyl(.018,.026,.24,6,teaTimber,teaHouse,1.12,.16,z);const pot=ellipsoid(.045,M.orange,teaHouse,1.12,.36,z,1,.8,1);beam([1.14,.36,z],[1.19,.38,z],.013,M.orange,teaHouse);for(const zz of [-.08,.08])cyl(.021,.016,.027,8,M.cream,teaHouse,1.12,.34,z+zz);for(const xx of [.98,1.23]){cyl(.05,.05,.035,8,teaTimber,teaHouse,xx,.17,z);cyl(.015,.018,.12,5,teaTimber,teaHouse,xx,.095,z)}}
 for(const x of [-1.05,1.05]){cyl(.095,.07,.14,8,M.orange,teaHouse,x,.1,.84);for(let i=0;i<3;i++){beam([x,.14,.84],[x+(i-1)*.035,.43+i*.035,.84],.01,M.leaf,teaHouse);ellipsoid(.065,M.leaf2,teaHouse,x+(i-1)*.035,.4+i*.035,.84,.8,1.4,.6)}}
-hillHouse(-13.8,.03,2.19,.95,.84,.85);hillHouse(-12.85,.12,2.19,.82,.9,.72,M.orange);
+hillHouse(-13.8,.30,2.19,.95,.84,.85);hillHouse(-12.85,.39,2.19,.82,.9,.72,M.orange);
 hillHouse(-13.85,1.4,1.49,.8,.9,.78);hillHouse(-12.95,1.5,1.49,1.0,.85,.78,M.orange);
 // Narrow stone stair street and little landings stitch the terraces together.
 staircase(-11.95,2.45,-1.7,1.11,platformY,.52);
@@ -1487,13 +1529,60 @@ for(let z of [-2.75,2.6])for(let x of [-14,-12.65]){cyl(.07,.11,.52,6,M.wood,hil
 for(let i=0;i<5;i++){const b=ellipsoid(.65,M.rock,hillside,-14.2+i*.43,.95,-3.0-Math.sin(i)*.18,1.0,1.6,.85);b.rotation.z=(i-2)*.14;}
 // Small paving stones, shopfront shutters and lantern cables enrich the old street.
 for(let i=0;i<18;i++){const z=2.28-i*.219,y=1.11+(platformY-1.11)*(2.45-z)/4.15;for(let side of [-1,1])box(.15,.013,.13,i%3===0?hillStone:M.sand,hillside,-11.95+side*.13,y+.015,z)}
-for(const [x,z,y] of [[-13.85,1.4,1.49],[-12.95,1.5,1.49],[-13.8,.03,2.19],[-12.85,.12,2.19]]){for(let i=-2;i<=2;i++)box(.012,.34,.032,teaJade,hillside,x+i*.12,y+.48,z+.47);box(.72,.055,.22,teaTimber,hillside,x,y+.77,z+.52);for(let i=-2;i<=2;i++)box(.1,.02,.24,i%2?M.sand:teaJade,hillside,x+i*.125,y+.8,z+.52);cyl(.095,.075,.18,8,M.orange,hillside,x+.38,y+.12,z+.6);ellipsoid(.14,M.leaf2,hillside,x+.38,y+.32,z+.6,1,1.2,1)}
+for(const [x,z,y] of [[-13.85,1.4,1.49],[-12.95,1.5,1.49],[-13.8,.30,2.19],[-12.85,.39,2.19]]){for(let i=-2;i<=2;i++)box(.012,.34,.032,teaJade,hillside,x+i*.12,y+.48,z+.47);box(.72,.055,.22,teaTimber,hillside,x,y+.77,z+.52);for(let i=-2;i<=2;i++)box(.1,.02,.24,i%2?M.sand:teaJade,hillside,x+i*.125,y+.8,z+.52);cyl(.095,.075,.18,8,M.orange,hillside,x+.38,y+.12,z+.6);ellipsoid(.14,M.leaf2,hillside,x+.38,y+.32,z+.6,1,1.2,1)}
+
+// Rear elevations form an inhabited mountain lane, rather than a blank retaining wall.
+const rearOldStreet=new T.Group();hillside.add(rearOldStreet);
+for(let floor=0;floor<3;floor++){
+  const w=1.93-floor*.12,d=1.3-floor*.1,y=floor*.8;
+  const back=new T.Group();teaHouse.add(back);back.position.set(0,y,-d*.5-.026);back.rotation.y=Math.PI;
+  for(const x of [-.58,-.19,.2,.59])latticeWindow(back,x*(w/1.93),.34,0,.25,.34);
+  for(const x of [-w*.47,w*.47])box(.045,.61,.04,teaTimber,back,x,.305,.01);
+  box(w,.04,.04,teaTimber,back,0,.08,.02);
+  box(w+.12,.055,.25,teaTimber,back,0,.035,.11);
+  for(const x of [-w*.43,w*.43])box(.028,.39,.028,teaJade,back,x,.23,.21);
+  box(w+.08,.028,.028,teaJade,back,0,.42,.21);
+  for(let x=-w*.43;x<=w*.44;x+=.15)box(.014,.29,.014,teaJade,back,x,.24,.21);
+  for(const x of [-.57,0,.57])lantern(x,.53,.2,back,.53);
+  // Timber-framed west windows are visible when orbiting behind the hillside.
+  for(const z of [-.31,.26]){const win=new T.Group();teaHouse.add(win);win.position.set(-w*.5-.025,y+.34,z);win.rotation.y=-Math.PI/2;latticeWindow(win,0,0,0,.25,.34);}
+}
+// Staggered masonry, drainpipes, planted ledges and two inset rear workshops.
+for(let i=0;i<16;i++){
+  const a=i*.63,x=-13.5+Math.cos(a)*1.77,z=-1.15+Math.sin(a)*1.76,y=1.1+(i%4)*.27;
+  const stone=ellipsoid(.2,i%3?hillStone:M.rock,rearOldStreet,x,y,z,1.3,.85,.7);stone.rotation.y=a;
+}
+for(const x of [-14.16,-13.03]){
+  const shop=new T.Group();rearOldStreet.add(shop);shop.position.set(x,1.33,-3.00);shop.rotation.y=Math.PI;
+  box(.77,1.25,.22,hillPlaster,shop,0,.625,0);box(.26,.69,.035,teaTimber,shop,-.19,.345,.13);
+  latticeWindow(shop,.2,.67,.13,.25,.35);box(.91,.065,.37,roofTile,shop,0,1.25,.08);
+  for(const xx of [-.31,.31])lantern(xx,1.05,.3,shop,.54);
+}
+for(const x of [-14.63,-12.47]){
+  cyl(.025,.025,2.7,6,teaJade,rearOldStreet,x,2.4,-2.39);
+  for(let i=0;i<7;i++)ellipsoid(.10,M.leaf2,rearOldStreet,x+Math.sin(i*1.4)*.13,3.47-i*.25,-2.46,.9,1.3,.45);
+}
+box(2.83,.07,.37,hillStone,rearOldStreet,-13.57,3.725,-2.68);
+for(const x of [-14.8,-13.55,-12.32]){
+  cyl(.09,.065,.16,8,M.orange,rearOldStreet,x,3.84,-2.76);ellipsoid(.16,M.leaf2,rearOldStreet,x,4.03,-2.76,1,1.25,1);
+}
+// A small rear lane connects the station entrance to the old street's east landing.
+footbridge([[-12.06,-2.7],[-11.2,-2.7]],.45);
+for(let i=0;i<8;i++)box(.29,.012,.32,i%3===0?M.sand:hillStone,rearOldStreet,-14.78+i*.34,3.766,-2.68);
+beam([-14.8,4.32,-2.7],[-12.15,4.32,-2.7],.012,teaTimber,rearOldStreet);
+for(const x of [-14.7,-14.2,-13.7,-13.2,-12.7,-12.2])lantern(x,4.17,-2.7,rearOldStreet,.48);
+// Weathered terrace corners and small ferns soften the blockwork silhouette.
+for(const [x,z] of [[-14.86,-2.1],[-14.9,-1.5],[-14.88,-.6],[-14.7,.5]]){
+  const stone=ellipsoid(.28,M.rock,rearOldStreet,x,1.3,z,1,1.4,.8);stone.rotation.z=.22;
+  for(let i=0;i<3;i++)beam([x,1.45,z],[x+(i-1)*.13,1.77+Math.abs(i-1)*.06,z+.08],.022,M.leaf,rearOldStreet);
+}
+
 // Clouds sit beyond the hillside edge, leaving the station, bus bay and stair street visible.
 const cloudSea=new T.Group();root.add(cloudSea);const hillsideClouds=[],cloudGeometry=new T.SphereGeometry(1,10,6);
 const cloudDefs=[[-15.3,6.65,-1.9,1.22],[-14.8,6.5,2.55,1.18],[-13.7,6.9,-4.1,1.05],[-13.65,6.6,3.7,.95]];
 for(let bank=0;bank<cloudDefs.length;bank++){const [x,y,z,s]=cloudDefs[bank],group=new T.Group();cloudSea.add(group);group.position.set(x,y,z);const material=new T.MeshStandardMaterial({color:bank%2?'#f6f8ef':'#fffaf0',transparent:true,opacity:.56,depthWrite:false,roughness:1,flatShading:true});for(let i=0;i<8;i++){const a=i*2.399,r=.32+((i*7+bank*3)%5)*.12,puff=mesh(cloudGeometry,material,group,Math.cos(a)*r*1.55,Math.sin(i*1.7)*.12,Math.sin(a)*r*.8);puff.scale.set((.68+(i%3)*.18)*s,(.19+(i%4)*.045)*s,(.43+(i%2)*.16)*s);puff.castShadow=false;puff.receiveShadow=false;}hillsideClouds.push({group,material,origin:[x,y,z],phase:bank*1.7});}
 function updateHillside(t){for(const c of hillsideClouds){const [x,y,z]=c.origin;c.group.position.set(x+Math.sin(t*.16+c.phase)*.5,y+Math.sin(t*.22+c.phase)*.10,z+Math.cos(t*.11+c.phase)*.26);c.group.rotation.y=Math.sin(t*.055+c.phase)*.075;c.material.opacity=.53+Math.sin(t*.12+c.phase)*.045;}}
-function hillsideSnapshot(){return {teaHouseFloors:3,cloudBanks:hillsideClouds.length,cloudPositions:hillsideClouds.map(c=>c.group.position.toArray().map(n=>+n.toFixed(3)))};}
+function hillsideSnapshot(){return {mountainRidges:3,facetedMountain:true,teaHouseFloors:3,rearWindows:18,rearShops:2,rearLane:true,westStationBehind:true,cloudBanks:hillsideClouds.length,cloudPositions:hillsideClouds.map(c=>c.group.position.toArray().map(n=>+n.toFixed(3)))};}
 registerModel(hillside,'tourism',0,0,0);
 
 
@@ -1595,10 +1684,10 @@ const birds=[];for(let i=0;i<4;i++){const b=new T.Group();let geo=new T.BufferGe
 for(let [id,b] of Object.entries(buildings))b.traverse(o=>{if(o.isMesh){o.userData.place=id;pickables.push(o)}});
 let hover=null;setHover=id=>{hover=id;container.style.cursor=id?'pointer':'grab';document.querySelectorAll('.landmark').forEach(b=>b.classList.toggle('active',b.dataset.place===(id||active)))};
 let viewWidth=1,viewHeight=1,viewLeft=0,viewTop=0;
-function measureView(){container.style.top=innerWidth<=640?Math.ceil(document.querySelector('.intro').getBoundingClientRect().bottom+14)+'px':'';const r=container.getBoundingClientRect();viewWidth=r.width;viewHeight=r.height;viewLeft=r.left;viewTop=r.top;camera.aspect=viewWidth/viewHeight;camera.fov=38;camera.updateProjectionMatrix();renderer.setSize(viewWidth,viewHeight);}
-function fitRadius(){return Math.max(42,36/Math.max(camera.aspect,.45));}
+function measureView(){const r=container.getBoundingClientRect();viewWidth=r.width;viewHeight=r.height;viewLeft=r.left;viewTop=r.top;camera.aspect=viewWidth/viewHeight;camera.fov=38;camera.updateProjectionMatrix();renderer.setSize(viewWidth,viewHeight);}
+function fitRadius(){return innerWidth<=640?Math.max(34,30/Math.max(camera.aspect,.3)):Math.max(34,36/Math.max(camera.aspect,.45));}
 function resize(){measureView();if(!active)overview();else focusBuilding(active)}
-function overview(){measureView();targetTheta=.73;targetPhi=1.35;targetRadius=fitRadius();desiredTarget.set(-1.1,.6,-1.5);desiredOffset.set(0,-.065)}
+function overview(){measureView();targetTheta=.73;targetPhi=1.35;targetRadius=fitRadius();desiredTarget.set(-1.1,.6,-1.5);desiredOffset.set(0,-.025)}
 // A detail-panel visit returns to the user's pre-visit view, including chained panels.
 let savedView=null;
 const cameraView=()=>({theta:targetTheta,phi:targetPhi,radius:targetRadius,target:desiredTarget.toArray(),offset:desiredOffset.toArray()});
