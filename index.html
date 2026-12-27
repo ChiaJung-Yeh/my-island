@@ -1035,6 +1035,9 @@ body.destinations-open .intro{z-index:8}.building-drawer.is-open{transform:trans
 /* A single symbol-only toolbar floats at the upper right on every screen. */
 .bottom{display:contents}.bottom .island-toolbar{position:fixed;top:81px;right:25px;bottom:auto;z-index:6;align-items:center;padding:5px;gap:4px;border-radius:28px}.island-toolbar button{display:grid;place-items:center;flex-shrink:0}.island-toolbar svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.island-toolbar input{width:60px;height:27px;accent-color:#476f60;margin:0 8px 0 0;cursor:pointer}.island-toolbar #music-toggle{margin-left:3px;border-left:1px solid #c6d5c7;border-radius:0 50% 50% 0}.compass{display:none}
 @media(max-width:640px){.bottom .island-toolbar{top:72px;right:10px;flex-direction:column;padding:4px;gap:2px;border-radius:23px}.island-toolbar button{width:29px;height:29px}.island-toolbar input{width:27px;height:22px;margin:1px 0 3px}.island-toolbar #music-toggle{border-left:0;border-top:1px solid #c6d5c7;border-radius:0 0 50% 50%;margin-left:0;padding-top:3px}.mode-dock{bottom:calc(54px + env(safe-area-inset-bottom))}.intro{right:52px}.intro h1{font-size:27px}}
+
+.settings-toggle{position:fixed;z-index:7;top:81px;right:25px;display:grid;place-items:center;width:43px;height:43px;padding:10px;border:1px solid #fff9;border-radius:50%;background:#fffdf4c9;backdrop-filter:blur(14px);box-shadow:0 3px 16px #244b430a;pointer-events:auto}.settings-toggle:hover,.settings-toggle[aria-expanded=true]{background:#e3ecd9}.settings-toggle svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.bottom .island-toolbar{top:134px}.island-toolbar[hidden]{display:none!important}#music-slash{stroke-width:2.2;paint-order:stroke;stroke:#a6533f}.island-toolbar #music-toggle.is-muted{color:#7c7461}
+@media(max-width:640px){.settings-toggle{top:72px;right:10px;width:39px;height:39px;padding:9px}.bottom .island-toolbar{top:119px}}
 </style>
 </head>
 <body>
@@ -1048,7 +1051,7 @@ body.destinations-open .intro{z-index:8}.building-drawer.is-open{transform:trans
 <div class="labels" id="labels" aria-label="Island landmarks"><svg id="label-connectors" aria-hidden="true"></svg></div><div class="landmark transport-tooltip" id="transport-tooltip" hidden></div><div class="compass" aria-hidden="true"><i id="compass-arrow">⌖</i></div>
 <div class="scene-title"><div class="line"></div><p>An island of ideas.</p><small>Five places to get to know my work</small></div><div class="island-caption">Connected by curiosity · Driven by purpose</div>
 <nav class="mode-dock" aria-label="Explore research by transport mode"><span class="dock-title">RESEARCH IN MOTION</span><div><button data-place="bicycle" aria-controls="detail" aria-expanded="false" aria-label="Explore Bike research"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 5-10 5 10H5m5-10h4m1 10 3-13h3"/></svg><span>Bike</span></button><button data-place="train" aria-controls="detail" aria-expanded="false" aria-label="Explore Rail research"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="16" rx="3"/><path d="M5 10h14M12 2v8m-5 12 3-4m7 4-3-4"/><path d="M8 14h1m6 0h1"/></svg><span>Rail</span></button><button data-place="bus" aria-controls="detail" aria-expanded="false" aria-label="Explore Bus research"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="16" rx="3"/><path d="M3 11h18M12 3v8M6 19v3m12-3v3m-12-7h2m8 0h2"/></svg><span>Bus</span></button><button data-place="drt" aria-controls="detail" aria-expanded="false" aria-label="Explore On-demand Transport research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12l6 7v6H3V6m12 0v7h6M3 12h12"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg><span>DRT</span></button><button data-place="car" aria-controls="detail" aria-expanded="false" aria-label="Explore Road safety research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 3-6h12l3 6v8H3v-8m0 0h18M6 19v3m12-3v3m-12-7h2m8 0h2"/></svg><span>Road safety</span></button><button data-place="activeTravel" aria-controls="detail" aria-expanded="false" aria-label="Explore walking and sidewalk research"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m9 21 3-7 4 7M6 12l4-5 4 3 5 2m-9-5 2 7"/></svg><span>Walking</span></button><button data-place="tourism" aria-controls="detail" aria-expanded="false" aria-label="Explore travel and tourism research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 21 7-14 4 7 3-9 6 16H2m3-1h14M7 16h5M15 10h3"/></svg><span>Travel</span></button></div></nav>
-<footer class="bottom"><div class="controls island-toolbar" role="group" aria-label="Island and music controls"><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button id="motion" aria-label="Pause ambient animation" aria-pressed="false" title="Pause ambient animation">Ⅱ</button><button id="pan-mode" aria-label="Pan view" aria-pressed="false" title="Toggle pan mode">✥</button><button id="reset" aria-label="Reset view" title="Reset view">↺</button><button id="music-toggle" type="button" aria-label="Play island music" aria-pressed="false" title="Play island music"><svg id="music-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span class="sr-only" id="music-label">Island music</span></button><label class="sr-only" for="music-volume">Music volume</label><input id="music-volume" type="range" min="0" max="100" value="30" step="1" aria-label="Music volume" title="Music volume"></div></footer>
+<footer class="bottom"><button id="settings-toggle" class="settings-toggle" type="button" aria-label="Open settings" title="Open settings" aria-controls="island-controls" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 3-.6 2.3-1.6.9-2.3-.6-2.3 4 1.7 1.7v1.8l-1.7 1.7 2.3 4 2.3-.6 1.6.9.6 2.3h4.7l.6-2.3 1.6-.9 2.3.6 2.3-4-1.7-1.7v-1.8l1.7-1.7-2.3-4-2.3.6-1.6-.9-.6-2.3Z"/><circle cx="11.85" cy="12" r="3.1"/></svg></button><div id="island-controls" class="controls island-toolbar" hidden role="group" aria-label="Island and music controls"><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button id="motion" aria-label="Pause ambient animation" aria-pressed="false" title="Pause ambient animation">Ⅱ</button><button id="pan-mode" aria-label="Pan view" aria-pressed="false" title="Toggle pan mode">✥</button><button id="reset" aria-label="Reset view" title="Reset view">↺</button><button id="music-toggle" type="button" aria-label="Play island music" aria-pressed="false" title="Play island music"><svg id="music-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/><path id="music-slash" d="M4 4 21 21"/></svg><span class="sr-only" id="music-label">Island music</span></button><label class="sr-only" for="music-volume">Music volume</label><input id="music-volume" type="range" min="0" max="100" value="30" step="1" aria-label="Music volume" title="Music volume"></div></footer>
 <aside class="panel" id="detail" role="dialog" aria-modal="false" aria-labelledby="panel-title" inert><div class="panel-head"><div class="eyebrow" id="panel-kicker"></div><h2 id="panel-title" tabindex="-1"></h2><p id="panel-subtitle"></p><button class="close" id="close" aria-label="Close detail panel">×</button></div><div class="panel-body" id="panel-body"></div><div class="panel-foot"><span>CHIA-JUNG (ROBERT) YEH</span><button id="next">Next stop →</button></div></aside>
 <div class="loader" id="loader" role="status"><h2>A little island of ideas.</h2><p>PREPARING YOUR JOURNEY…</p></div><div class="sr-only" id="announcement" aria-live="polite"></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -1361,12 +1364,39 @@ vg.userData.hitProxy=registerModel(vg,'train',1.1,1.3,3.4);
 // Additional paths connect the transport stops with the original pedestrian network.
 const roadSegments=[];
 const scholar=new T.Group();root.add(scholar);scholar.position.set(0,1.02,.3);
-const skin=mat('#e1b088'),suit=mat('#405f61'),hair=mat('#3b3933');
-box(.37,.46,.24,suit,scholar,0,.83,0);box(.13,.34,.025,M.white,scholar,0,.88,.132);box(.045,.23,.03,M.orange,scholar,0,.89,.154);cyl(.075,.075,.1,6,skin,scholar,0,1.1,0);ellipsoid(.22,skin,scholar,0,1.31,0,.9,1.1,.85);ellipsoid(.225,hair,scholar,0,1.43,-.035,.92,.62,.9);box(.15,.09,.06,hair,scholar,-.09,1.46,.13);
-for(let x of [-.085,.085]){mesh(new T.TorusGeometry(.062,.014,5,10),tyre,scholar,x,1.34,.184);ellipsoid(.017,tyre,scholar,x,1.34,.19)}box(.05,.014,.018,tyre,scholar,0,1.34,.19);
+// A photo-inspired personal avatar: short textured fringe, tapered sides, no glasses.
+const skin=mat('#e2b395'),suit=mat('#303f50'),hair=mat('#252727');
+const shirt=mat('#f5f1e7'),lapel=mat('#405064'),tie=mat('#69877f'),eyeWhite=mat('#fff8ed'),iris=mat('#3b332e'),lip=mat('#bc8779');
+box(.37,.46,.24,suit,scholar,0,.83,0);box(.14,.32,.025,shirt,scholar,0,.88,.132);
+for(const side of [-1,1]){
+  const collar=box(.079,.09,.032,shirt,scholar,side*.045,1.025,.15);collar.rotation.z=side*.4;
+  const jacketLapel=box(.073,.29,.03,lapel,scholar,side*.10,.91,.15);jacketLapel.rotation.z=-side*.28;
+}
+box(.042,.20,.03,tie,scholar,0,.89,.166);ellipsoid(.027,tie,scholar,0,1.002,.166,1,.9,.45);
+for(const y of [.74,.81])ellipsoid(.012,metal,scholar,.015,y,.139,1,1,.4);
+box(.065,.022,.022,shirt,scholar,-.125,.94,.145);
+cyl(.072,.076,.105,7,skin,scholar,0,1.105,0);
+ellipsoid(.215,skin,scholar,0,1.31,0,.95,1.12,.88);
+ellipsoid(.145,skin,scholar,0,1.19,.018,.88,.53,.93);
+for(const side of [-1,1])ellipsoid(.044,skin,scholar,side*.202,1.295,-.001,.48,1.0,.67);
+// A crisp, slightly uneven fringe and raised low-poly tufts follow the supplied portrait.
+const hairCap=mesh(new T.SphereGeometry(.218,12,5,0,Math.PI*2,0,Math.PI/2),hair,scholar,0,1.405,-.018);hairCap.scale.set(.97,.70,.91);
+for(const side of [-1,1])ellipsoid(.095,hair,scholar,side*.166,1.403,-.043,.39,.76,1.05);
+for(let i=0;i<9;i++){
+  const x=(i-4)*.037,tuft=ellipsoid(.049,hair,scholar,x,1.525+Math.sin(i*1.7)*.016,-.018+Math.cos(i*1.2)*.032,.75,.95,.9);tuft.rotation.z=(i-4)*.045;
+  const fringe=box(.036,.072+Math.sin(i*2)*.009,.042,hair,scholar,x,1.438,.148-Math.abs(x)*.13);fringe.rotation.z=(i-4)*.018;
+}
+for(const side of [-1,1]){
+  ellipsoid(.041,eyeWhite,scholar,side*.083,1.325,.175,1,.58,.34);
+  ellipsoid(.022,iris,scholar,side*.083,1.325,.189,.83,1,.33);
+  ellipsoid(.008,eyeWhite,scholar,side*.083-.006,1.333,.197,.7,.8,.3);
+  beam([side*.048,1.372,.174],[side*.129,1.377,.155],.012,hair,scholar);
+}
+ellipsoid(.033,skin,scholar,0,1.278,.198,.68,1.02,.91);
+beam([-.066,1.213,.172],[0,1.204,.184],.009,lip,scholar);beam([0,1.204,.184],[.066,1.213,.172],.009,lip,scholar);
+scholar.userData.portraitFeatures={shortTexturedHair:true,glasses:false,suit:true,smile:true};
 const limbs=[];for(let x of [-.11,.11]){let l=new T.Group();scholar.add(l);l.position.set(x,.6,0);box(.115,.38,.13,suit,l,0,-.19,0);box(.14,.09,.24,tyre,l,0,-.41,.035);limbs.push(l)}for(let x of [-.25,.25]){let a=new T.Group();scholar.add(a);a.position.set(x,1,0);box(.11,.33,.14,suit,a,0,-.15,0);ellipsoid(.07,skin,a,0,-.35,0);limbs.push(a)}box(.075,.29,.24,M.orange,scholar,.31,.72,.08);box(.08,.24,.19,M.cream,scholar,.315,.72,.08);
 registerModel(scholar,'contact',.8,1.7,.8);
-const personLabel=document.createElement('button');personLabel.className='landmark person-label';personLabel.dataset.place='contact';personLabel.setAttribute('aria-controls','detail');personLabel.setAttribute('aria-expanded','false');personLabel.innerHTML='<span>↗</span> Robert · Contact';personLabel.onclick=()=>openPlace('contact',personLabel);personLabel.onpointerenter=()=>setHover('contact');personLabel.onpointerleave=()=>setHover(null);document.getElementById('labels').append(personLabel);
 // A second visitor links directly to active-travel and sidewalk research.
 const activeWalker=new T.Group();root.add(activeWalker);const walkerLimbs=[];
 box(.34,.42,.24,M.orange,activeWalker,0,.8,0);box(.21,.3,.1,M.sand,activeWalker,0,.82,-.16);ellipsoid(.2,skin,activeWalker,0,1.22,0,.9,1.05,.9);ellipsoid(.21,hair,activeWalker,0,1.33,-.025,.95,.55,.95);cyl(.27,.28,.045,10,M.cream,activeWalker,0,1.35,0);cyl(.18,.21,.13,10,M.cream,activeWalker,0,1.42,0);
@@ -1707,7 +1737,7 @@ const labelRects=[];
 function positionLabel(label,x,y,z){v.set(x,y,z).project(camera);const rawx=viewLeft+(v.x*.5+.5)*viewWidth,rawy=viewTop+(-v.y*.5+.5)*viewHeight,rw=label.offsetWidth||110,rh=label.offsetHeight||30;const covered=active&&(innerWidth<720||rawx>innerWidth-490);let candidate=null;for(const shiftX of [0,-55,55]){for(const shiftY of [0,-34,34,-68,68,-102,102]){const px=T.MathUtils.clamp(rawx+shiftX,viewLeft+rw*.5+5,viewLeft+viewWidth-rw*.5-5),py=rawy+shiftY,rect={left:px-rw*.5,right:px+rw*.5,top:py-rh,bottom:py};const overlaps=labelRects.some(r=>rect.left<r.right+6&&rect.right>r.left-6&&rect.top<r.bottom+6&&rect.bottom>r.top-6);if(py>=viewTop+rh&&py<viewTop+viewHeight-16&&!overlaps){candidate={px,py,rect};break}}if(candidate)break}const hidden=v.z>1||v.x< -1.15||v.x>1.15||covered||!candidate;label.style.visibility=hidden?'hidden':'visible';if(!label._leader){label._leader=document.createElementNS('http://www.w3.org/2000/svg','line');document.getElementById('label-connectors').append(label._leader)}label._leader.style.display=hidden?'none':'';if(!hidden){label._leader.setAttribute('x1',candidate.px);label._leader.setAttribute('y1',candidate.py>rawy?candidate.py-rh:candidate.py);label._leader.setAttribute('x2',rawx);label._leader.setAttribute('y2',rawy+12);label.style.transform=`translate(${candidate.px}px,${candidate.py}px) translate(-50%,-100%)`;labelRects.push(candidate.rect);}}
 for(let [id,b] of Object.entries(buildings)){let h=id===hover ? .26 : id===active ? .12 : 0;b.position.y+=(1.02+h-b.position.y)*ease;}
 for(let [id,b] of Object.entries(vehicleGroups)){b.position.y+=((b.userData.groundY||1.08)-b.position.y)*ease;}
-positionLabel(personLabel,scholar.position.x,scholar.position.y+1.95+root.position.y,scholar.position.z);
+
 let tooltip=document.getElementById('transport-tooltip');if(hover&&experiences[hover]&&hover!=='contact'){const p=experiences[hover];tooltip.textContent=p.name+(['harbor','airport'].includes(hover)?' · Future research extension':' · Explore research ↗');v.set(p.position[0],p.height+root.position.y,p.position[2]).project(camera);tooltip.style.transform=`translate(${viewLeft+(v.x*.5+.5)*viewWidth}px,${viewTop+(-v.y*.5+.5)*viewHeight}px) translate(-50%,-100%)`;tooltip.hidden=false}else tooltip.hidden=true;
 canvas.dataset.airport=JSON.stringify(airportFlight.snapshot());canvas.dataset.harbor=JSON.stringify(harborSnapshot());canvas.dataset.hillside=JSON.stringify(hillsideSnapshot());canvas.dataset.services=JSON.stringify(transitSnapshot());canvas.dataset.cameraTarget=JSON.stringify(target.toArray().map(n=>+n.toFixed(3)));canvas.dataset.traffic=JSON.stringify(Object.fromEntries(Object.entries(vehicleGroups).map(([id,g])=>[id,[+g.position.x.toFixed(3),+g.position.z.toFixed(3)]])));canvas.dataset.rotation=theta.toFixed(3);canvas.dataset.zoom=radius.toFixed(3);canvas.dataset.walker=JSON.stringify([+activeWalker.position.x.toFixed(3),+activeWalker.position.z.toFixed(3)]);canvas.dataset.scholar=`${scholar.position.x.toFixed(3)},${scholar.position.z.toFixed(3)}`;
 for(let i=0;i<ripples.length;i++){let s=1+Math.sin(time*.7-i*.6)*.025;ripples[i].position.y=SEA_LEVEL+root.position.y+.012+i*.003;ripples[i].scale.set(s,1,s*OCEAN_ASPECT);ripples[i].material.opacity=.23+Math.sin(time*.7-i*.6)*.1}for(let i=0;i<specks.length;i++){specks[i].position.x+=paused?0:Math.sin(time*.5+i)*dt*.025;specks[i].position.y=SEA_LEVEL+root.position.y+.024;}updateHarborVessels(time,dt);for(let i=0;i<birds.length;i++){let a=time*.13+i*1.7;birds[i].position.set(Math.cos(a)*(6+i*.4),6+Math.sin(a*2)*.3,Math.sin(a)*4);birds[i].rotation.y=-a;birds[i].rotation.z=Math.sin(time*3+i)*.12}document.getElementById('compass-arrow').style.transform=`rotate(${theta*180/Math.PI-42}deg)`;renderer.render(scene,camera)}requestAnimationFrame(animate);setTimeout(()=>document.getElementById('loader').classList.add('hide'),200);
@@ -1730,6 +1760,9 @@ window.islandInfo=()=>({buildings:Object.keys(buildings),meshes:pickables.length
   audio.volume = Number(volume.value) / 100;
   const sync = () => {
     const playing = !audio.paused;
+    const audible = playing && !audio.muted && audio.volume > 0;
+    document.getElementById('music-slash').style.display = audible ? 'none' : '';
+    button.classList.toggle('is-muted', !audible);
     button.setAttribute('aria-pressed', String(playing));
     button.setAttribute('aria-label', playing ? 'Pause island music' : 'Play island music');
     button.title = playing ? 'Pause island music' : 'Play island music';
@@ -1745,10 +1778,12 @@ window.islandInfo=()=>({buildings:Object.keys(buildings),meshes:pickables.length
   volume.addEventListener('input', () => {
     audio.volume = Number(volume.value) / 100;
     volume.setAttribute('aria-valuetext', `${volume.value} percent`);
+    sync();
     try { localStorage.setItem('island-music-volume', volume.value); } catch (_) {}
   });
   audio.addEventListener('play', sync);
   audio.addEventListener('pause', sync);
+  audio.addEventListener('volumechange', sync);
   audio.addEventListener('error', () => {
     button.disabled = false;
     sync();
@@ -1809,6 +1844,25 @@ window.islandInfo=()=>({buildings:Object.keys(buildings),meshes:pickables.length
   });
   mobile.addEventListener('change', () => { expanded = false; render(); });
   render();
+})();
+</script>
+<script>(() => {
+  const button = document.getElementById('settings-toggle');
+  const panel = document.getElementById('island-controls');
+  const setOpen = open => {
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close settings' : 'Open settings');
+    button.title = open ? 'Close settings' : 'Open settings';
+  };
+  button.addEventListener('click', () => setOpen(panel.hidden));
+  document.addEventListener('pointerdown', event => {
+    if (!panel.hidden && !panel.contains(event.target) && !button.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) { setOpen(false); button.focus(); }
+  });
+  setOpen(false);
 })();
 </script>
 </body></html>
