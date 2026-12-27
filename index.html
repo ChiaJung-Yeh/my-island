@@ -1532,7 +1532,7 @@ for(let z of [-.81,.81]){box(.48,.012,.12,M.orange,root,1.1,1.12,z);for(let x of
 // Kerbside stop posts and tiny waiting pads at each building, with no text signs.
 for(const id of shuttleStopIds){const [x,z]=shuttleNodes[id],sx=id==='interchange'||id==='lighthouse'?x:x-.62,sz=id==='interchange'?z-.78:id==='lighthouse'?z-.96:z;box(.4,.07,.36,M.cream,root,sx,1.04,sz);cyl(.025,.025,.6,6,M.dark,root,sx,1.37,sz);transitBadge(root,'bus',sx,1.8,sz)}
 cyl(.45,.45,.08,16,M.cream,root,-.05,1.01,1.95);cyl(.37,.37,.075,16,M.leaf2,root,-.05,1.07,1.95);ellipsoid(.16,M.orange,root,-.05,1.24,1.95,1,.65,1);
-for(let i=0;i<8;i++){let a=i/8*Math.PI*2+.2,x=i===4?-14.05:10.2*Math.cos(a),z=i===4?-2.6:8.6*Math.sin(a);cyl(.035,.05,.92,7,M.dark,root,x,1.45,z);box(.26,.07,.18,M.cream,root,x,1.94,z);box(.21,.035,.13,M.white,root,x,1.89,z)}
+for(let i=0;i<8;i++){if(i===3)continue;let a=i/8*Math.PI*2+.2,x=i===4?-14.05:10.2*Math.cos(a),z=i===4?-2.6:8.6*Math.sin(a);cyl(.035,.05,.92,7,M.dark,root,x,1.45,z);box(.26,.07,.18,M.cream,root,x,1.94,z);box(.21,.035,.13,M.white,root,x,1.89,z)}
 // Curved deck and rails. The two carriages use independent tangents on the same curve.
 ribbon(railRoute,1.28,railY,M.cream,{depth:.19,samples:160});
 class RailTube extends T.Curve{constructor(offset){super();this.offset=offset}getPoint(u,out=new T.Vector3()){const p=railRoute.pose(railRoute.length*u);return out.set(p.x-p.tz*this.offset,railY+.065,p.z+p.tx*this.offset)}}
