@@ -1892,14 +1892,22 @@ const sailMoored=vesselServices.sailboat.phase==='dwell',ferryMoored=vesselServi
 // Northern airport extension; the terminal and middle rail station share an upper concourse.
 const AIRPORT_X=-3.35,airportModel=new T.Group();root.add(airportModel);airportModel.position.x=AIRPORT_X;airportModel.userData.place='airport';
 const airportGrass=mat('#9fb777'),runwayMat=mat('#6d8077'),apronMat=mat('#c5c7af'),airportGlass=new T.MeshStandardMaterial({color:'#a6c9bc',transparent:true,opacity:.46,depthWrite:false,roughness:.4,flatShading:true});
+const airportFlight=new AirportFlight();
 let airportRock=cyl(6.4,5.0,2.1,12,M.soil,airportModel,0,-.8,-11.7);airportRock.scale.z=.6;
 let airportShore=cyl(7.05,6.8,.24,12,M.sand,airportModel,0,.74,-11.7);airportShore.scale.z=.6;
 let airportLand=cyl(6.45,6.65,.27,12,airportGrass,airportModel,0,.805,-11.7);airportLand.scale.z=.6;
-box(9.35,.04,1.42,M.cream,airportModel,0,.97,-13.3);box(9.15,.035,1.22,runwayMat,airportModel,0,1.008,-13.3);
+box(9.35,.04,1.42,M.cream,airportModel,0,.97,-13.3);const runwaySurface=box(9.15,.035,1.22,runwayMat,airportModel,0,1.008,-13.3);
 for(let x=-3.5;x<=3.6;x+=.65)box(.32,.012,.045,M.white,airportModel,x,1.033,-13.3);
 for(const side of [-1,1]){for(let i=0;i<5;i++)box(.06,.012,.7,M.white,airportModel,side*(3.75+i*.12),1.033,-13.3);for(let x=-4.35;x<=4.4;x+=.58){cyl(.016,.016,.045,5,M.dark,airportModel,x,1.04,-13.3+side*.66);ellipsoid(.025,M.cream,airportModel,x,1.08,-13.3+side*.66)}}
-box(4.2,.04,1.2,apronMat,airportModel,1.5,.99,-11.85);const taxiWest=new PlanarRoute(u=>{const a=Math.PI/2+Math.PI*u;return{x:-2.65+.75*Math.cos(a),z:-12.55+.75*Math.sin(a)}}),taxiEast=new PlanarRoute(u=>{const a=-Math.PI/2+Math.PI*u;return{x:3.4+.75*Math.cos(a),z:-12.55+.75*Math.sin(a)}});ribbon(catmullRoute([[1.15,-11.8],[-2.65,-11.8]]),.65,1.015,apronMat,{samples:24});for(const route of [taxiWest,taxiEast])ribbon(route,.65,1.017,apronMat,{samples:64});
-for(let z=-11.75;z<-10.5;z+=.3)box(.025,.012,.14,M.orange,airportModel,3.5,1.042,z);for(let x=.65;x<1.7;x+=.2)box(.11,.012,.025,M.orange,airportModel,x,1.042,-11.8);
+const apronSurface=box(4.2,.04,1.2,apronMat,airportModel,1.5,.99,-11.85);
+// The pavement and centre lines use the exact same routes as the aircraft.
+// Local geometry belongs to the airport so relocation cannot leave taxiways behind.
+const airportTaxiwayModel=new T.Group();airportModel.add(airportTaxiwayModel);const taxiwaySurfaces=[];
+for(const [id,route] of [['outbound',airportFlight.outbound],['inbound',airportFlight.inbound]]){
+ const shoulder=ribbon(route,1.02,1.022,M.cream,{samples:192});airportTaxiwayModel.add(shoulder);shoulder.userData.taxiway=id;
+ const surface=ribbon(route,.86,1.028,apronMat,{samples:192});airportTaxiwayModel.add(surface);surface.userData.taxiway=id;taxiwaySurfaces.push(surface);
+ const centre=paintLine(route,0,.027,1.042,markingYellow,{samples:256});airportTaxiwayModel.add(centre);centre.userData.taxiwayCentre=id;
+}
 // The shared concourse uses the railway's platform floor and roof height.
 box(4.4,.13,2.2,M.cream,airportModel,0,1.04,-9.65);box(4.1,.07,1.8,M.cream,airportModel,0,1.075,-9.65);box(4.3,.14,2.0,M.dark,airportModel,0,platformY-.07,-9.65);for(const x of [-1.46,1.46])box(1.6,.12,2.25,M.blue,airportModel,x,platformY+1.75,-9.65);for(const z of [-8.75,-10.55])box(1.35,.12,.45,M.blue,airportModel,0,platformY+1.75,z);box(1.32,.035,1.34,airportGlass,airportModel,0,platformY+1.73,-9.65);
 for(const z of [-8.73,-10.57])for(let x=-1.7;x<=1.8;x+=.57){if(!(z> -9&&Math.abs(x)<.65)&&!(z< -10&&x>.7&&x<1.7))box(.43,.88,.04,airportGlass,airportModel,x,2.02,z);if(z< -10||x<-.8){box(.44,.92,.04,airportGlass,airportModel,x,platformY+.8,z);box(.035,1.65,.055,M.dark,airportModel,x-.25,platformY+.82,z);}}
@@ -1934,7 +1942,7 @@ for(let x=-3.6;x<=3.6;x+=.6){cyl(.022,.022,.32,5,M.dark,airportModel,x,1.12,-14.
 for(const [x,z] of [[-5,-10.2]]){cyl(.055,.085,.6,6,M.wood,airportModel,x,1.24,z);ellipsoid(.42,M.leaf,airportModel,x,1.78,z,1,1.2,1);}
 registerModel(airportModel,'airport',0,0,0);
 // One aircraft performs an infrequent taxi/takeoff/return/landing cycle.
-const airportFlight=new AirportFlight(),aircraft=new T.Group();root.add(aircraft);aircraft.scale.setScalar(1.5);const aircraftSkin=mat('#fff5dd'),aircraftTrim=mat('#668f86'),aircraftWheels=[];
+const aircraft=new T.Group();root.add(aircraft);aircraft.scale.setScalar(1.5);const aircraftSkin=mat('#fff5dd'),aircraftTrim=mat('#668f86'),aircraftWheels=[];
 const fuselage=cyl(.125,.105,1.18,10,aircraftSkin,aircraft,0,.25,0);fuselage.rotation.z=Math.PI/2;ellipsoid(.14,aircraftSkin,aircraft,.62,.25,0,1.3,.8,.85);ellipsoid(.1,M.blue,aircraft,.52,.31,0,1.35,.5,.9);
 function airplanePanel(vertices,material){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.computeVertexNormals();return mesh(geo,material,aircraft)}
 const wingMat=aircraftSkin.clone();wingMat.side=T.DoubleSide;const finMat=aircraftTrim.clone();finMat.side=T.DoubleSide;
