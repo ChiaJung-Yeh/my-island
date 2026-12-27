@@ -1273,9 +1273,11 @@ entry('Taiwan · Tutoring experience','Tutor · Public Transport (English-taught
 lab:{number:'05',name:'The Laboratory',title:'Methods & interests',subtitle:'Transport questions. Spatial evidence. Practical insight.',position:[0,0,-3.8],height:4.1,body:laboratoryBody}
 };
 // An airport-style display of the cities and schools in Robert's journey.
-const airportCityRows=[{destination:'Yilan',airline:'YLSH'},{destination:'Hsinchu',airline:'NCTU'},{destination:'Taipei',airline:'NYCU'},{destination:'Sydney',airline:'USYD'}];
+const airportCityDestinations=[{destination:'Yilan',airline:'YLSH'},{destination:'Hsinchu',airline:'NCTU'},{destination:'Taipei',airline:'NYCU'},{destination:'Sydney',airline:'USYD'}];
 function randomJourneyTime(previous=''){let hour=6+Math.floor(Math.random()*18),minute=Math.floor(Math.random()*4)*15,time=String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0');if(time===previous){minute=(minute+15)%60;if(minute===0)hour=hour===23?6:hour+1;time=String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0');}return time;}
-for(const row of airportCityRows)row.time=randomJourneyTime();
+const airportCityRows=[];
+function rotateAirportJourneys(){const previous=airportCityRows.map(r=>r.destination).join('|'),cities=airportCityDestinations.map(r=>({...r}));for(let i=cities.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cities[i],cities[j]]=[cities[j],cities[i]];}if(cities.map(r=>r.destination).join('|')===previous)[cities[0],cities[1]]=[cities[1],cities[0]];const times=new Set();while(times.size<4)times.add(randomJourneyTime());const ordered=[...times].sort();airportCityRows.splice(0,airportCityRows.length,...cities.map((r,i)=>({...r,time:ordered[i]})));}
+rotateAirportJourneys();
 let airportCityActive=0,airportCityChanges=0;
 function airportBoardRowsMarkup(){return airportCityRows.map((r,i)=>`<tr class="${i===airportCityActive?'boarding':''}"><td>${r.time}</td><td>${r.destination}</td><td><span>${r.airline}</span></td></tr>`).join('');}
 function airportBoardMarkup(){return `<section class="airport-departures" aria-label="Cities and schools in my journey"><div class="departure-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 8-4V4c0-3 4-3 4 0v8l8 4v3l-8-2v4l-2 1-2-1v-4l-8 2Z"/></svg><span>Journey departures<small>A journey through my cities</small></span></div><table><caption class="sr-only">Destinations and schools in my journey</caption><thead><tr><th scope="col">Time</th><th scope="col">Destination</th><th scope="col">Airline</th></tr></thead><tbody id="airport-city-rows">${airportBoardRowsMarkup()}</tbody></table></section>`;}
@@ -1289,8 +1291,8 @@ bus:{number:'BUS',name:'Bus · Public transport',title:'Better routes. Better ac
 drt:{number:'DRT',name:'On-demand Transport',title:'Flexibility, with purpose.',subtitle:'Demand responsive transport that fits its service context.',position:[1.7,0,-.65],height:2.5,body:`<h3>Doctoral research</h3><p>My PhD at the University of Sydney evaluates and designs demand responsive transport using context-dependent frameworks. The work connects operational and tactical perspectives to support environmental and social sustainability.</p><p>Different services have different intentions. My research considers how performance evaluation and operational scenario analysis can reflect those intentions and guide service design.</p><h3>Related publications</h3>`+relatedPapers('DRT')},
 car:{number:'ROAD',name:'Car · Road safety',title:'Safer journeys, through data.',subtitle:'Cellular trajectories, crash likelihood and AI-enabled safety analysis.',position:[-1.4,0,-2.6],height:2.3,body:`<h3>Research experience</h3>`+entry('2026 – present','AI System for Collision Diagrams','Askey Computer Corporation','Designing expert surveys and training a generative-AI system to analyse intersection collision diagrams.')+entry('2025','Public transport risk analysis using image recognition','Institute of Transportation, MOTC','Developing link-based models of collision type and crash frequency.')+entry('2022 – 2023','Cellular trajectory map matching & mode classification','Far EasTone, Taiwan','Developing map-matching and mode-detection algorithms for cellular vehicle probe data.')+`<h3>Related publication</h3>`+relatedPapers('Road Safety')},
 activeTravel:{number:'WALK',name:'Walking · Active travel',title:'Streets for people.',subtitle:'Everyday walking, better sidewalks and connected active travel.',position:[1.1,0,2.1],height:2.7,body:`<h3>Pedestrian experience</h3>`+entry('2021 – 2023','Pedestrian level of service & sidewalk policy','Construction and Planning Agency, Ministry of the Interior','Developing a walking-score framework for Taiwan and pedestrian improvement strategies.')+entry('2024 – 2025','Measuring active travel and micromobility','iMOVE','Developing validation methods and population weighting for cyclist, pedestrian and personal mobility device activity data.')+`<h3>Related publications</h3>`+relatedPapers('Active Travel')},
-tourism:{number:'TRAVEL',name:'The Hillside · Travel research',title:'A journey worth taking.',subtitle:'Itineraries, public transport access and the experience of exploring.',position:[-11.5,0,-.7],height:5.2,body:`<p>Travel connects destinations, experiences and the transport networks between them. My work brings itinerary optimisation together with evidence on public transport access to visitor destinations.</p><h3>Research experience</h3>`+entry('2022 – present','Travel Itinerary Planning Algorithm','chicTrip / Hotai'+chicTripLinks,'Developing heuristic itinerary optimisation and machine-learning models for travel time and point-of-interest visit duration.')+entry('2026 – present','Public transport service gaps for tourism','Ministry of Science and Technology','Using smartcard data to identify tourism service gaps and develop improvement strategies.')+`<h3>Conference paper</h3>`+conferencePapers.filter(p=>p[4].includes('Tourism')).map(conferenceCard).join('')},
-airport:{number:'AIRPORT',name:'The Airport',title:'New horizons in the air.',subtitle:'A direction for future research exploration.',position:[0,0,-9.65],height:6.8,body:`<h3>Future research extension</h3><p>Aviation is not currently part of my research portfolio, but I look forward to exploring opportunities to extend my work into this field.</p>`},
+tourism:{number:'TRAVEL',name:'The Hillside · Travel research',title:'A journey worth taking.',subtitle:'Itineraries, public transport access and the experience of exploring.',position:[-14.7,0,-.7],height:5.2,body:`<p>Travel connects destinations, experiences and the transport networks between them. My work brings itinerary optimisation together with evidence on public transport access to visitor destinations.</p><h3>Research experience</h3>`+entry('2022 – present','Travel Itinerary Planning Algorithm','chicTrip / Hotai'+chicTripLinks,'Developing heuristic itinerary optimisation and machine-learning models for travel time and point-of-interest visit duration.')+entry('2026 – present','Public transport service gaps for tourism','Ministry of Science and Technology','Using smartcard data to identify tourism service gaps and develop improvement strategies.')+`<h3>Conference paper</h3>`+conferencePapers.filter(p=>p[4].includes('Tourism')).map(conferenceCard).join('')},
+airport:{number:'AIRPORT',name:'The Airport',title:'New horizons in the air.',subtitle:'A direction for future research exploration.',position:[-3.35,0,-9.65],height:6.8,body:`<h3>Future research extension</h3><p>Aviation is not currently part of my research portfolio, but I look forward to exploring opportunities to extend my work into this field.</p>`},
 harbor:{number:'HARBOUR',name:'The Harbour',title:'New horizons ahead.',subtitle:'The harbour is currently under development.',position:[0,0,9.6],height:2.6,body:`<h3>Future research extension</h3><p>Maritime transport is not my primary research focus, but I look forward to exploring opportunities to extend my work into this field.</p>`},
 contact:{number:'HELLO',name:'Robert · Contact',title:'Let’s connect.',subtitle:'A conversation can be the start of a better journey.',position:[0,0,.3],height:2.6,body:`<div class="contact-portrait" aria-hidden="true">RY</div><h3>Chia-Jung (Robert) Yeh</h3><p>PhD candidate · Transport and Logistics<br>Institute of Transport and Logistics Studies<br>The University of Sydney</p><p>I welcome conversations about public transport, demand responsive transport, micromobility, spatial analytics and teaching.</p><div class="contact-links" aria-label="Contact and professional profiles"><a class="resource connect-link" href="mailto:chia-jung.yeh@sydney.edu.au"><span class="connect-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><strong>Email Robert ↗</strong><small>chia-jung.yeh@sydney.edu.au</small></span></a><a class="resource connect-link" href="https://www.linkedin.com/in/chia-jung-yeh-a04835196/" target="_blank" rel="noopener noreferrer"><span class="connect-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="7.5" cy="8" r=".9" fill="currentColor" stroke="none"/><path d="M7.5 11v6m4-6v6m0-3.7c0-3.1 5-3.3 5 .1V17"/></svg></span><span><strong>LinkedIn ↗</strong><small>Professional profile</small></span></a><a class="resource connect-link" href="https://scholar.google.com.tw/citations?user=4YWDBjIAAAAJ" target="_blank" rel="noopener noreferrer"><span class="connect-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m2 8 10-5 10 5-10 5L2 8Zm4 3v5c3 3 9 3 12 0v-5M22 8v8"/><path d="M9 20h6"/></svg></span><span><strong>Google Scholar ↗</strong><small>Publications & citations</small></span></a></div>`}
 };
@@ -1464,27 +1466,43 @@ function ringRoad(rx,rz,inner,outer,material,y=1.01,z=0){const geo=new T.RingGeo
 function ribbon(route,width,y,material,{depth=0,samples=144}={}){const rows=[],vertices=[];for(let i=0;i<=samples;i++){const p=route.pose(route.length*i/samples),nx=-p.tz,nz=p.tx;rows.push([[p.x+nx*width/2,y,p.z+nz*width/2],[p.x-nx*width/2,y,p.z-nz*width/2]])}const tri=(a,b,c)=>vertices.push(...a,...b,...c);for(let i=0;i<samples;i++){const [a,b]=rows[i],[c,d]=rows[i+1];tri(a,c,b);tri(b,c,d);if(depth){const ab=[a[0],y-depth,a[2]],bb=[b[0],y-depth,b[2]],cb=[c[0],y-depth,c[2]],db=[d[0],y-depth,d[2]];tri(a,ab,c);tri(c,ab,cb);tri(b,d,bb);tri(d,db,bb);tri(ab,bb,cb);tri(bb,db,cb)}}if(depth&&!route.closed){for(let row of [rows[0],rows[rows.length-1]]){const [a,b]=row,c=[a[0],y-depth,a[2]],d=[b[0],y-depth,b[2]];tri(a,b,c);tri(b,d,c)}}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.computeVertexNormals();const road=mesh(geo,material);road.castShadow=!!depth;return road;}
 // The west approach runs parallel to the old street, behind the tea house.
 const railRoute=new PlanarRoute(u=>{
-  if(u<=.2)return {x:-16+25*u,z:-4.75};
+  if(u<=.2)return {x:-18+35*u,z:-4.75};
   if(u<.6){const t=(u-.2)/.4,v=1-t;return {x:-11*v*v*v-3*7.7*v*v*t-3*3.5*v*t*t,z:-4.75*(v*v*v+3*v*v*t)-6*(3*v*t*t+t*t*t)}}
   const a=-Math.PI/2+(u-.6)/.4*Math.PI/2;return {x:7.7*Math.cos(a),z:6*Math.sin(a)};
 });
-const railStations=[{id:'west',u:.1,outside:false},{id:'north',u:.6,outside:true},{id:'interchange',u:.92,outside:false}].map(s=>({...s,distance:railRoute.distanceAtParameter(s.u)}));
-const busPoints=[[6.95,0],[7.6,2.0]];for(let a=.45;a<Math.PI-.45;a+=.24)busPoints.push([8.8*Math.cos(a),7.1*Math.sin(a)]);busPoints.push([-9.4,2],[-10.35,.65],[-10.35,-.65],[-9.4,-2]);for(let a=Math.PI+.45;a<Math.PI*2-.45;a+=.24)busPoints.push([8.8*Math.cos(a),7.1*Math.sin(a)]);busPoints.push([7.6,-2]);
-const busRoute=catmullRoute(busPoints,true),busBranch=catmullRoute([[8.35,-3.15],[7.6,-2],[6.95,0],[7.6,2],[8.35,3.15]]),westBusBranch=catmullRoute([[-8.35,3.15],[-9.4,2],[-10.35,.65],[-10.35,-.65],[-9.4,-2],[-8.35,-3.15]]);
+const railStations=[{id:'west',u:1/14,outside:false},{id:'north',u:.48,outside:true},{id:'interchange',u:.92,outside:false}].map(s=>({...s,distance:railRoute.distanceAtParameter(s.u)}));
+function westLanePoint(a,offset=0){const x=8.8*Math.cos(a),z=7.1*Math.sin(a),tx=-8.8*Math.sin(a),tz=7.1*Math.cos(a),len=Math.hypot(tx,tz);return{x:x+tz/len*offset,z:z-tx/len*offset};}
+const westLaneWeight=a=>T.MathUtils.smootherstep(a,2.1,2.64)*(1-T.MathUtils.smootherstep(a,3.75,4.2));
+const bezierPoint=(p0,p1,p2,p3,u)=>{const v=1-u;return{x:v*v*v*p0.x+3*v*v*u*p1.x+3*v*u*u*p2.x+u*u*u*p3.x,z:v*v*v*p0.z+3*v*v*u*p1.z+3*v*u*u*p2.z+u*u*u*p3.z}};
+const laneTangent=a=>{const p=westLanePoint(a-.0001,1.2),q=westLanePoint(a+.0001,1.2),n=Math.hypot(q.x-p.x,q.z-p.z);return{x:(q.x-p.x)/n,z:(q.z-p.z)/n}};
+const entryStart=westLanePoint(2.74,1.2),entryTangent=laneTangent(2.74),entryEnd={x:-13.05,z:.65};
+const westEntryPath=new PlanarRoute(u=>bezierPoint(entryStart,{x:entryStart.x+entryTangent.x*1.8,z:entryStart.z+entryTangent.z*1.8},{x:-13.05,z:2.45},entryEnd,u));
+const exitStart={x:-13.05,z:-.65},exitEnd=westLanePoint(3.69),exitTangent=(()=>{const a=3.69,tx=-8.8*Math.sin(a),tz=7.1*Math.cos(a),n=Math.hypot(tx,tz);return{x:tx/n,z:tz/n}})();
+const westExitPath=new PlanarRoute(u=>bezierPoint(exitStart,{x:-13.05,z:-3.15},{x:exitEnd.x-exitTangent.x*2,z:exitEnd.z-exitTangent.z*2},exitEnd,u));
+const westBusPoints=[];for(let a=2.1;a<2.74;a+=.04){const p=westLanePoint(a,1.2*T.MathUtils.smootherstep(a,2.1,2.64));westBusPoints.push([p.x,p.z]);}westBusPoints.push([entryStart.x,entryStart.z]);for(let i=1;i<=36;i++){const p=westEntryPath.pose(westEntryPath.length*i/36);westBusPoints.push([p.x,p.z]);}for(let z=.45;z>=-.65;z-=.2)westBusPoints.push([-13.05,z]);westBusPoints.push([-13.05,-.65]);for(let i=1;i<=48;i++){const p=westExitPath.pose(westExitPath.length*i/48);westBusPoints.push([p.x,p.z]);}
+const busPoints=[[6.95,0],[7.6,2.0]];for(let a=.45;a<2.1;a+=.12)busPoints.push([8.8*Math.cos(a),7.1*Math.sin(a)]);busPoints.push(...westBusPoints);for(let a=3.81;a<Math.PI*2-.45;a+=.12)busPoints.push([8.8*Math.cos(a),7.1*Math.sin(a)]);busPoints.push([7.6,-2]);
+function smoothBusRoute(points,closed=false){const curve=new T.CatmullRomCurve3(points.map(([x,z])=>new T.Vector3(x,0,z)),closed,'centripetal');return new PlanarRoute(u=>{const p=curve.getPoint(Math.min(u,.999999999));return{x:p.x,z:p.z}},{closed,samples:1800});}
+const busRoute=smoothBusRoute(busPoints,true),busBranch=catmullRoute([[8.35,-3.15],[7.6,-2],[6.95,0],[7.6,2],[8.35,3.15]]),westBusBranch=smoothBusRoute([[8.8*Math.cos(2.01),7.1*Math.sin(2.01)],...westBusPoints,[8.8*Math.cos(3.81),7.1*Math.sin(3.81)]]);
 const shuttleNodes={central:[0,0],east:[2.2,0],west:[-2.2,0],interchange:[4.2,0],lighthouse:[-5.85,0],gallery:[-2.2,1.1],lab:[0,-1.65]},shuttleEdges=[['central','east'],['central','west'],['east','interchange'],['west','lighthouse'],['west','gallery'],['central','lab']],shuttleStopIds=['interchange','lighthouse','gallery','lab'];
 const shuttleRoads=shuttleEdges.map(([a,b])=>catmullRoute([shuttleNodes[a],shuttleNodes[b]]));let dispatchSeed=1947;const dispatchRandom=()=>{dispatchSeed=(dispatchSeed*1664525+1013904223)>>>0;return dispatchSeed/4294967296};
 const bikeRoute=new PlanarRoute(u=>({x:8*Math.cos(u*Math.PI*2),z:6.35*Math.sin(u*Math.PI*2)}),{closed:true});
-const carRoute=new PlanarRoute(u=>({x:9.65*Math.cos(u*Math.PI*2),z:8.05*Math.sin(u*Math.PI*2)}),{closed:true});
+const carRoute=new PlanarRoute(u=>{const a=u*Math.PI*2;return westLanePoint(a,.95+1.7*westLaneWeight(a))},{closed:true});
 const routeDistance=(route,x,z)=>{let min=Infinity;for(let i=0;i<=300;i++){const p=route.pose(route.length*i/300);min=Math.min(min,Math.hypot(p.x-x,p.z-z))}return min};
 const nearestDistance=(route,x,z)=>{let best=Infinity,d=0;for(let i=0;i<=2000;i++){const q=route.pose(route.length*i/2000),e=Math.hypot(q.x-x,q.z-z);if(e<best){best=e;d=route.length*i/2000}}return d};
 const trainService=new StopService(railRoute,railStations,{dwell:3.4,maxSpeed:1.35,acceleration:.6});
-const busService=new StopService(busRoute,[{id:'interchange',distance:0},{id:'hillside',distance:nearestDistance(busRoute,-10.35,0)}],{loop:true,dwell:3.2,maxSpeed:1.3,acceleration:.6});
+const busService=new StopService(busRoute,[{id:'interchange',distance:0},{id:'hillside',distance:nearestDistance(busRoute,-13.05,0)}],{loop:true,dwell:3.2,maxSpeed:1.3,acceleration:.6});
 const shuttleService=new RandomStopService(shuttleNodes,shuttleEdges,shuttleStopIds,{random:dispatchRandom,dwell:3,maxSpeed:.72,startStop:'interchange'});
 vehicleGroups.train.userData.groundY=railY;vehicleGroups.train.position.y=railY;
+// A wider west peninsula gives the paired approach lanes and recessed bus bay room.
+for(const [r,h,y,material] of [[5.1,2.1,-.55,M.soil],[5.45,.24,.74,M.sand],[4.95,.10,.89,M.grass]]){const land=cyl(r,r*.97,h,18,material,root,-11, y,0);land.scale.z=1.16;}
 // A broader central neighbourhood, with separate carriageways and raised pedestrian paving.
 ringRoad(9.2,7.6,.891,1.109,roadEdge,1.001);ringRoad(9.2,7.6,.9,1.1,roadMaterial,1.014);
 ribbon(bikeRoute,.62,1.018,roadEdge);ribbon(bikeRoute,.42,1.033,cycleMaterial);
-for(const route of [busBranch,westBusBranch]){ribbon(route,1.16,1.039,roadEdge,{samples:64});ribbon(route,1.05,1.052,roadMaterial,{samples:64})}
+ribbon(westBusBranch,1.32,1.039,roadEdge,{samples:160});ribbon(westBusBranch,1.20,1.052,roadMaterial,{samples:160});
+// The east station forecourt blends into the main carriageway; no separate bus lane or edge trim.
+const eastForecourtVertices=[];for(let i=0;i<80;i++){const a=-.5+i/80,b=-.5+(i+1)/80,point=(angle,inner)=>{const blend=Math.pow(Math.cos(angle/.5*Math.PI/2),2),r=inner? .9-.215*blend:1.10;return[9.2*r*Math.cos(angle),1.055,7.6*r*Math.sin(angle)]},p=point(a,true),q=point(a,false),r=point(b,true),t=point(b,false);eastForecourtVertices.push(...p,...r,...q,...q,...r,...t);}const eastForecourtGeo=new T.BufferGeometry();eastForecourtGeo.setAttribute('position',new T.Float32BufferAttribute(eastForecourtVertices,3));eastForecourtGeo.computeVertexNormals();mesh(eastForecourtGeo,roadMaterial).castShadow=false;
+// The opposing lane bows outward to leave room for the dedicated left-turn pocket.
+const westThroughRoad=new PlanarRoute(u=>carRoute.pose(carRoute.distanceAtParameter(.32+.37*u)));ribbon(westThroughRoad,1.0,1.041,roadEdge,{samples:96});ribbon(westThroughRoad,.90,1.054,roadMaterial,{samples:96});
 for(const route of shuttleRoads){ribbon(route,1.08,1.035,roadEdge,{samples:32});ribbon(route,.92,1.049,mat('#b9bfa6'),{samples:32})}
 for(const id of ['central','east','west']){const [x,z]=shuttleNodes[id];cyl(.61,.61,.025,16,roadMaterial,root,x,1.058,z)}
 cyl(.8,.8,.035,32,roadMaterial,root,-5.85,1.049,0);
@@ -1496,23 +1514,15 @@ function paintLine(route,offset,width,y,material=markingWhite,{skip=()=>false,sa
   const vertices=[];for(let i=0;i<samples;i++){const a=route.pose(route.length*i/samples),b=route.pose(route.length*(i+1)/samples),m=route.pose(route.length*(i+.5)/samples);if(skip(m))continue;const edge=(p,o)=>[p.x-p.tz*o,y,p.z+p.tx*o],p=edge(a,offset-width/2),q=edge(a,offset+width/2),r=edge(b,offset-width/2),s=edge(b,offset+width/2);vertices.push(...p,...r,...q,...q,...r,...s)}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.computeVertexNormals();const line=mesh(geo,material,roadMarkings);line.castShadow=false;line.receiveShadow=false;return line;
 }
 function paintArrow(p,direction=1,scale=1,y=1.042){const g=new T.Group();roadMarkings.add(g);g.position.set(p.x,y,p.z);g.rotation.y=Math.atan2(p.tx*direction,p.tz*direction);g.scale.setScalar(scale);const vertices=[-.035,0,-.39,.035,0,-.39,-.035,0,.09,.035,0,-.39,.035,0,.09,-.035,0,.09,-.15,0,.02,.15,0,.02,0,0,.32],geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.computeVertexNormals();const arrow=mesh(geo,markingWhite,g);arrow.castShadow=false;return g}
-const markingCentre=new PlanarRoute(u=>({x:9.2*Math.cos(u*Math.PI*2),z:7.6*Math.sin(u*Math.PI*2)}),{closed:true});
-const crossingGap=p=>p.z>5.35&&Math.abs(p.x)<.88;
-const junctionGap=p=>crossingGap(p)||Math.abs(p.x)>7.5&&Math.abs(p.z)<3.3;
-for(const offset of [-.045,.045])paintLine(markingCentre,offset,.025,1.038,markingYellow,{skip:junctionGap});
-for(const ratio of [.907,1.093]){const edge=new PlanarRoute(u=>({x:9.2*ratio*Math.cos(u*Math.PI*2),z:7.6*ratio*Math.sin(u*Math.PI*2)}),{closed:true});paintLine(edge,0,.028,1.039,markingWhite,{skip:ratio<1?junctionGap:crossingGap})}
-for(const route of [busBranch,westBusBranch])for(const offset of [-.47,.47])paintLine(route,offset,.025,1.075,markingWhite,{samples:160});
-// The inner bus lane runs counter-clockwise; the outer car lane runs clockwise.
-for(const a of [.68,1.24,2.04,2.54,3.9,4.6,5.5]){const d=nearestDistance(busRoute,8.8*Math.cos(a),7.1*Math.sin(a)),p=busRoute.pose(d);if(!crossingGap(p))paintArrow(p,1,.6,1.077);const cp=carRoute.pose(carRoute.distanceAtParameter(a/(Math.PI*2)));if(!crossingGap(cp))paintArrow(cp,-1,.6,1.041)}
-// White boundaries and repeated cycle symbols replace the ambiguous dashed centre line.
-for(const offset of [-.18,.18])paintLine(bikeRoute,offset,.022,1.051,markingWhite,{skip:p=>crossingGap(p)||Math.abs(p.x)>7&&Math.abs(p.z)<2.8});
-function bicycleSymbol(p){const g=new T.Group();roadMarkings.add(g);g.position.set(p.x,1.058,p.z);g.rotation.y=Math.atan2(p.tx,p.tz)-Math.PI/2;const segment=(a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],m=box(Math.hypot(dx,dz),.004,.018,markingWhite,g,(a[0]+b[0])/2,0,(a[1]+b[1])/2);m.rotation.y=-Math.atan2(dz,dx);m.castShadow=false};for(const x of [-.135,.135]){const geo=new T.RingGeometry(.069,.085,18);geo.rotateX(-Math.PI/2);const w=mesh(geo,markingWhite,g,x,.003,.045);w.castShadow=false}for(const [a,b] of [[[-.135,.045],[-.045,-.065]],[[-.045,-.065],[.045,.045]],[[.045,.045],[-.135,.045]],[[-.045,-.065],[.10,-.065]],[[.10,-.065],[.135,.045]],[[.10,-.065],[.08,-.12]],[[-.065,-.1],[-.015,-.1]]])segment(a,b)}
-for(const a of [.7,2.4,3.9,5.45]){const d=bikeRoute.distanceAtParameter(a/(Math.PI*2));bicycleSymbol(bikeRoute.pose(d));paintArrow(bikeRoute.pose(d+.62),1,.36,1.058)}
-// Narrow on-demand access streets have white edges, with openings at their junctions.
-for(const route of shuttleRoads)for(const offset of [-.41,.41])paintLine(route,offset,.022,1.078,markingWhite,{samples:48,skip:p=>Math.hypot(p.x,p.z)<.7||Math.hypot(p.x-2.2,p.z)<.7||Math.hypot(p.x+2.2,p.z)<.7||Math.abs(p.x-1.1)<.38&&Math.abs(p.z)<.6});
-// Paired give-way teeth face the pedestrian crossing, without painting over its stripes.
-for(const x of [.56,1.64])for(const z of [-.25,0,.25]){const direction=x<1.1?1:-1,geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute([x,1.127,z-.07,x,1.127,z+.07,x+.10*direction,1.127,z],3));geo.computeVertexNormals();const tooth=mesh(geo,markingWhite,roadMarkings);tooth.castShadow=false}
+// Ring-road paint and internal bicycle-lane white lines have been removed.
+// Junction-specific signs and stop lines are constructed with the west bus bay.
 
+// Double yellow separates opposing traffic; intersections and the zebra crossing remain open.
+const roadCentreLine=new PlanarRoute(u=>{const a=u*Math.PI*2,w=westLaneWeight(a),left=T.MathUtils.smootherstep(a,2.1,2.64)*(1-T.MathUtils.smootherstep(a,2.84,3.06));return westLanePoint(a,.475+.85*w+.6*left)},{closed:true});
+for(const offset of [-.045,.045])paintLine(roadCentreLine,offset,.025,1.080,markingYellow,{skip:p=>p.z>5.35&&Math.abs(p.x)<.9||p.u>2.88/(Math.PI*2)&&p.u<3.05/(Math.PI*2)||p.u>3.05/(Math.PI*2)&&p.u<3.50/(Math.PI*2)});
+
+// The cycle surface is repainted above bus approaches so its route remains continuous.
+ribbon(bikeRoute,.42,1.079,cycleMaterial,{samples:240});
 const pedestrianSegments=[[[-2.2,2.75],[2.2,2.75]],[[-1.1,1.25],[1.1,1.25]],[[-1.1,1.25],[-1.1,2.75]],[[1.1,-1.8],[1.1,2.75]],[[4.2,.9],[5.85,.9]],[[2.2,2.75],[2.2,4.55]],[[2.2,4.55],[4.05,4.55]],[[4.05,4.55],[4.05,4.3]],[[-2.2,2.75],[-2.2,4.6]],[[-2.2,4.6],[-4.05,4.6]]];
 for(const [a,b] of pedestrianSegments){roadSegments.push([a,b]);const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),nx=dz/len,nz=-dx/len;const pave=box(.5,.065,len+.04,M.cream,root,(a[0]+b[0])/2,1.075,(a[1]+b[1])/2);pave.rotation.y=Math.atan2(dx,dz);for(let side of [-1,1]){let curb=box(.045,.08,len,M.sand,root,(a[0]+b[0])/2+nx*.275*side,1.075,(a[1]+b[1])/2+nz*.275*side);curb.rotation.y=Math.atan2(dx,dz)}for(let d=.2;d<len;d+=.3){const joint=box(.46,.008,.013,M.sand,root,a[0]+dx*d/len,1.113,a[1]+dz*d/len);joint.rotation.y=Math.atan2(dx,dz);joint.castShadow=false;}}
 // Zebra crossing: the only overlap between the animated walkers and the shuttle street.
@@ -1522,7 +1532,7 @@ for(let z of [-.81,.81]){box(.48,.012,.12,M.orange,root,1.1,1.12,z);for(let x of
 // Kerbside stop posts and tiny waiting pads at each building, with no text signs.
 for(const id of shuttleStopIds){const [x,z]=shuttleNodes[id],sx=id==='interchange'||id==='lighthouse'?x:x-.62,sz=id==='interchange'?z-.78:id==='lighthouse'?z-.96:z;box(.4,.07,.36,M.cream,root,sx,1.04,sz);cyl(.025,.025,.6,6,M.dark,root,sx,1.37,sz);transitBadge(root,'bus',sx,1.8,sz)}
 cyl(.45,.45,.08,16,M.cream,root,-.05,1.01,1.95);cyl(.37,.37,.075,16,M.leaf2,root,-.05,1.07,1.95);ellipsoid(.16,M.orange,root,-.05,1.24,1.95,1,.65,1);
-for(let i=0;i<8;i++){let a=i/8*Math.PI*2+.2,x=10.2*Math.cos(a),z=8.6*Math.sin(a);cyl(.035,.05,.92,7,M.dark,root,x,1.45,z);box(.26,.07,.18,M.cream,root,x,1.94,z);box(.21,.035,.13,M.white,root,x,1.89,z)}
+for(let i=0;i<8;i++){let a=i/8*Math.PI*2+.2,x=i===4?-14.05:10.2*Math.cos(a),z=i===4?-2.6:8.6*Math.sin(a);cyl(.035,.05,.92,7,M.dark,root,x,1.45,z);box(.26,.07,.18,M.cream,root,x,1.94,z);box(.21,.035,.13,M.white,root,x,1.89,z)}
 // Curved deck and rails. The two carriages use independent tangents on the same curve.
 ribbon(railRoute,1.28,railY,M.cream,{depth:.19,samples:160});
 class RailTube extends T.Curve{constructor(offset){super();this.offset=offset}getPoint(u,out=new T.Vector3()){const p=railRoute.pose(railRoute.length*u);return out.set(p.x-p.tz*this.offset,railY+.065,p.z+p.tx*this.offset)}}
@@ -1540,7 +1550,7 @@ for(const end of [0,1]){
   railBuffers.push({x:p.x,z:p.z,inset:.1,width:1.04});
 }
 // Piers stand on landscape or interchange paving, never on a vehicle lane.
-const bridgeSupports=[],supportDefs=[{x:-15.6,z:-5.1,u:.016},{x:-11.6,z:-5.55,u:.176},{x:-6,z:-2.9,u:.38},{x:-2.8,z:-3.6,u:.49},{x:-2.1,z:-4.35,u:.56},{x:2.1,z:-4.35,u:.688},{x:6.12,z:-.95,u:.984},{x:6.12,z:.95,u:1}];
+const bridgeSupports=[],supportDefs=[{x:-17.6,z:-5.1,u:.0114},{x:-14.2,z:-5.55,u:.1086},{x:-11.6,z:-5.55,u:.183},{x:-6,z:-2.9,u:.38},{x:-2.8,z:-3.6,u:.49},{x:-2.1,z:-4.35,u:.56},{x:2.1,z:-4.35,u:.688},{x:6.12,z:-.95,u:.984},{x:6.12,z:.95,u:1}];
 function pier(x,z,top=railY-.13,base=.98,width=.22){const height=top-base;box(width,height,width,M.cream,root,x,base+height/2,z);box(.4,.1,.4,M.sand,root,x,base+.025,z);bridgeSupports.push({x,z,halfWidth:.2});}
 for(const s of supportDefs){pier(s.x,s.z);const p=railRoute.pose(railRoute.length*s.u),dx=p.x-s.x,dz=p.z-s.z,cap=box(.3,.18,Math.hypot(dx,dz)+.45,M.cream,root,(p.x+s.x)/2,railY-.17,(p.z+s.z)/2);cap.rotation.y=Math.atan2(dx,dz)}
 // Platforms share an architectural kit with the interchanges: sage roofs, ivory paving and amber tactile edges.
@@ -1558,7 +1568,7 @@ function buildCurvedPlatform(s){
   for(const [d,offset] of [[-1.6,.86],[1.2,.86],[-1.6,1.58],[-.65,1.58]]){const p=at(d,offset);keep(box(.045,1.7,.045,M.dark,root,p.x,platformY+.86,p.z))}
   for(const d of [-1.08,1.08]){const p=at(d,1.43),bench=box(.24,.07,.50,M.wood,root,p.x,platformY+.4,p.z);bench.rotation.y=Math.atan2(p.tx,p.tz);keep(bench)}
   const guard=(start,end,offset)=>{const route=path(offset,start,end);class GuardCurve extends T.Curve{getPoint(u,out=new T.Vector3()){const p=route.pose(route.length*u);return out.set(p.x,platformY+.43,p.z)}}keep(mesh(new T.TubeGeometry(new GuardCurve(),24,.016,5,false),M.dark,root));for(let d=start;d<=end+.001;d+=.38){const p=at(d,offset);keep(box(.022,.42,.022,M.dark,root,p.x,platformY+.21,p.z))}};
-  guard(-2.02,-.55,1.70);guard(.45,1.55,1.70);
+  guard(-2.02,-.10,1.70);
   // The south entrance remains open where the upper corridor meets the platform.
   for(const [d,a,b] of [[-2.02,.75,1.69],[1.56,.75,1.04]]){const p=at(d,a),q=at(d,b);keep(beam([p.x,platformY+.42,p.z],[q.x,platformY+.42,q.z],.018,M.dark,root));for(const pt of [p,q])keep(box(.022,.42,.022,M.dark,root,pt.x,platformY+.21,pt.z))}
   const badge=at(-1.75,1.3);keep(transitBadge(root,'rail',badge.x,platformY+.7,badge.z));
@@ -1580,7 +1590,7 @@ box(.055,.015,2.7,M.orange,interchangeModel,6.27,1.125,.0);box(.05,.015,.75,M.bl
 // Level upper corridor stays beside the stair, preserving full headroom.
 box(.62,.15,3.2,M.cream,interchangeModel,6.03,platformY-.075,-.1);box(1.31,.15,.62,M.cream,interchangeModel,5.685,platformY-.075,1.51);
 function transferGuard(a,b){const length=Math.hypot(b[0]-a[0],b[1]-a[1]);beam([a[0],platformY+.46,a[1]],[b[0],platformY+.46,b[1]],.022,M.dark,interchangeModel);const steps=Math.max(1,Math.ceil(length/.85));for(let i=0;i<=steps;i++){const t=i/steps;box(.025,.44,.025,M.dark,interchangeModel,a[0]+(b[0]-a[0])*t,platformY+.22,a[1]+(b[1]-a[1])*t);}const glass=box(.012,.29,length,transferGlass,interchangeModel,(a[0]+b[0])/2,platformY+.22,(a[1]+b[1])/2);glass.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);}
-transferGuard([6.34,-1.7],[6.34,1.82]);transferGuard([6.34,1.82],[5.03,1.82]);transferGuard([5.03,1.82],[5.03,1.28]);transferGuard([5.72,-.84],[5.72,1.2]);
+transferGuard([6.34,.12],[6.34,1.82]);transferGuard([6.34,1.82],[5.03,1.82]);transferGuard([5.03,1.82],[5.03,1.28]);transferGuard([5.72,-1.26],[5.72,1.2]);
 // Open-riser steps, two stringers and continuous handrails replace a solid wedge.
 const transferStair={x:5.34,start:-1.2,end:1.25,width:.62,ground:1.11,top:platformY};
 for(let i=0;i<14;i++){const t=(i+1)/14,z=transferStair.start+(transferStair.end-transferStair.start)*(i+.5)/14,y=transferStair.ground+(platformY-transferStair.ground)*t;box(.62,.055,.19,M.cream,interchangeModel,5.34,y-.0275,z);box(.55,.008,.025,M.sand,interchangeModel,5.34,y+.005,z+.075);}
@@ -1602,32 +1612,125 @@ const transferLamps=[];for(const [x,z,length] of [[6.03,-.3,1.7],[5.58,1.51,.8]]
 
 // North station: a protected shore lift and connected landing.
 function stationLift(x,z,platform){pier(x,z,platformY-.13,.7,.24);box(.48,platformY-.7,.48,M.blue,root,x,(platformY+.7)/2,z);for(let xx of [-.25,.25])box(.045,platformY-.7,.52,M.cream,root,x+xx,(platformY+.7)/2,z);footbridge([[platform.x,platform.z],[x,z]])}
-stationLift(1.5,-8.75,railStations[1].platform);
+stationLift(-1.85,-8.75,railStations[1].platform);
 // Far-west bus stop and station link lead outward to the hillside, beyond the coastal roads.
-const westBusStopModel=new T.Group();root.add(westBusStopModel);
+const westBusStopModel=new T.Group();root.add(westBusStopModel);westBusStopModel.position.x=-2.7;
 box(.8,.12,3.6,M.cream,westBusStopModel,-11.55,1.05,-.15);box(.075,.015,2.6,M.orange,westBusStopModel,-11.18,1.125,0);
-for(let z of [-.8,1.2])box(.045,1.7,.045,M.dark,westBusStopModel,-11.31,1.96,z);box(.45,.09,2.5,M.blue,westBusStopModel,-11.39,2.84,.2);box(.22,.08,.6,M.wood,westBusStopModel,-11.55,1.4,.2);transitBadge(root,'bus',-11.35,1.86,1.25);
-footbridge([[railStations[0].platform.x,railStations[0].platform.z],[-11.2,railStations[0].platform.z],[-11.2,-1.9]],.76);
+for(let z of [-.8,1.2])box(.045,1.7,.045,M.dark,westBusStopModel,-11.31,1.96,z);box(.45,.09,2.5,M.blue,westBusStopModel,-11.39,2.84,.2);box(.22,.08,.6,M.wood,westBusStopModel,-11.55,1.4,.2);transitBadge(root,'bus',-14.05,1.86,1.25);
+footbridge([[railStations[0].platform.x,railStations[0].platform.z],[-13.9,railStations[0].platform.z],[-13.9,-1.9]],.76);
 // The hillside's own stair street provides one clear route; the shore lift sits beside it.
-box(.4,platformY-1.1,.48,M.blue,westBusStopModel,-11.4,(platformY+1.1)/2,-1.65);footbridge([[-11.2,-1.9],[-11.4,-1.9]],.6);
+box(.4,platformY-1.1,.48,M.blue,westBusStopModel,-11.4,(platformY+1.1)/2,-1.65);footbridge([[-13.9,-1.9],[-14.1,-1.9]],.6);
 // Read-only geometry checks include every new street and both bus bay branches.
 const supportClearances=bridgeSupports.map(p=>({x:p.x,z:p.z,clearance:Math.min(routeDistance(new PlanarRoute(u=>({x:9.2*Math.cos(u*2*Math.PI),z:7.6*Math.sin(u*2*Math.PI)}),{closed:true}),p.x,p.z)-1,routeDistance(bikeRoute,p.x,p.z)-.31,routeDistance(busBranch,p.x,p.z)-.58,routeDistance(westBusBranch,p.x,p.z)-.58,...shuttleRoads.map(r=>routeDistance(r,p.x,p.z)-.54))-p.halfWidth}));
-let bikeDistance=.45,carDistance=carRoute.length*.65,westReservation=null;
+// A recessed bus bay has separately signalled entry and exit movements.
+// Through traffic gets a clearance interval before either bus turn is released.
+const westJunctionModel=new T.Group();root.add(westJunctionModel);
+// A gradual flare provides a full third lane before the signal: no diagonal squeeze.
+const westLaneDeck=[];for(let i=0;i<160;i++){const a=2.02+2.25*i/160,b=2.02+2.25*(i+1)/160,point=(angle,outer)=>{const p=westLanePoint(angle,outer?.95+1.7*westLaneWeight(angle)+.5:-.5);return[p.x,1.059,p.z]},p=point(a,false),q=point(a,true),r=point(b,false),t=point(b,true);westLaneDeck.push(...p,...r,...q,...q,...r,...t);}const deckGeo=new T.BufferGeometry();deckGeo.setAttribute('position',new T.Float32BufferAttribute(westLaneDeck,3));deckGeo.computeVertexNormals();mesh(deckGeo,roadMaterial).castShadow=false;
+const westTurnPocket=new PlanarRoute(u=>westLanePoint(2.64+.22*u,1.2));
+const westForwardLane=new PlanarRoute(u=>westLanePoint(2.10+.90*u));
+// Parallel lane centres have 1.20 and 1.45 units of separation.
+const throughArrow=westLanePoint(2.72),throughPose=westForwardLane.pose(nearestDistance(westForwardLane,throughArrow.x,throughArrow.z));paintArrow(throughPose,1,.80,1.087);
+const westApproachAxis=new PlanarRoute(u=>westLanePoint(2.64+.22*u));paintLine(westApproachAxis,-.6,.030,1.089,markingWhite,{samples:64});
+const flareDivider=new PlanarRoute(u=>{const a=2.28+.36*u;return westLanePoint(a,.6*T.MathUtils.smootherstep(a,2.1,2.64))});paintLine(flareDivider,0,.025,1.089,markingWhite,{samples:64,skip:p=>Math.floor(p.u*12)%2===0});
+const westGates={
+ entry:{distance:nearestDistance(busRoute,-9.35,3.05)+.30,direction:1,width:.74},
+ exit:{distance:nearestDistance(busRoute,-12.88,-1.23),direction:1,width:.84},
+ through:{distance:nearestDistance(carRoute,-7.5,-5.8),direction:-1,width:.74}
+};
+for(const [id,g] of Object.entries(westGates)){const route=id==='through'?carRoute:busRoute,p=route.pose(g.distance);Object.assign(g,{x:p.x,z:p.z,signalDistance:id==='entry'?g.distance-.30:g.distance});const line=box(g.width,.012,.10,markingWhite,westJunctionModel,p.x,1.088,p.z);const alignment=id==='entry'?roadCentreLine.pose(nearestDistance(roadCentreLine,p.x,p.z)):p;line.rotation.y=Math.atan2(alignment.tx,alignment.tz);line.userData.stopLine=id;line.castShadow=false;}
+// A recognisable left-turn arrow marks the exclusive approach pocket.
+const arrowPoint=westTurnPocket.pose(westTurnPocket.length*.36),turnArrow=new T.Group();westJunctionModel.add(turnArrow);turnArrow.position.set(arrowPoint.x,1.086,arrowPoint.z);turnArrow.rotation.y=Math.atan2(arrowPoint.tx,arrowPoint.tz);
+box(.065,.004,.43,markingWhite,turnArrow,0,0,-.20);box(.23,.004,.065,markingWhite,turnArrow,.085,0,.015);const turnHead=new T.BufferGeometry();turnHead.setAttribute('position',new T.Float32BufferAttribute([.30,0,.015,.13,0,-.13,.13,0,.16],3));turnHead.computeVertexNormals();mesh(turnHead,markingWhite,turnArrow).castShadow=false;
+// The boarding kerb is continuous, with a level passenger pad and tapered bay ends.
+const westKerb=catmullRoute([[-13.28,1.9],[-13.7,1.05],[-13.74,-1.0],[-13.33,-1.82]]);
+const kerbMesh=ribbon(westKerb,.09,1.14,M.cream,{depth:.10,samples:72});westJunctionModel.attach(kerbMesh);
+box(.27,.07,2.65,M.cream,westJunctionModel,-13.83,1.075,-.1);
+// A bus pictogram identifies the waiting area without adding a floating label.
+transitBadge(westJunctionModel,'bus',-13.72,1.85,.35);
+class WestBayController{
+ constructor(){this.phase='through';this.elapsed=0;this.movement=null;this.pending=null;this.entries=0;this.exits=0;this.waits={entry:0,exit:0,through:0};this.lastHeld={};}
+ update(dt,{request,clear,busDone}){this.elapsed+=dt;if(request)this.pending=request;
+  if(this.phase==='through'&&this.pending&&this.elapsed>=6){this.phase='amber';this.elapsed=0;this.movement=this.pending;this.pending=null;}
+  else if(this.phase==='amber'&&this.elapsed>=2){this.phase='allRed';this.elapsed=0;}
+  else if(this.phase==='allRed'&&this.elapsed>=1&&clear){this.phase='bus';this.elapsed=0;this[this.movement==='entry'?'entries':'exits']++;}
+  else if(this.phase==='bus'&&busDone){this.phase='clearance';this.elapsed=0;this.pending=null;}
+  else if(this.phase==='clearance'&&this.elapsed>=1){this.phase='through';this.elapsed=0;this.movement=null;}
+ }
+ permits(movement){return movement==='through'?this.phase==='through':this.phase==='bus'&&this.movement===movement;}
+}
+const westBaySignal=new WestBayController(),westSignalLamps=[];
+function westSignal(gate,id,offset){const route=id==='through'?carRoute:busRoute,p=route.pose(gate.signalDistance),nx=-p.tz,nz=p.tx,g=new T.Group();westJunctionModel.add(g);g.position.set(p.x+nx*offset,1.06,p.z+nz*offset);g.rotation.y=Math.atan2(p.tx*gate.direction,p.tz*gate.direction);cyl(.026,.035,1.25,6,M.dark,g,0,.625,0);box(.22,.60,.14,M.dark,g,0,1.27,0);const lamps={};for(const [colour,y] of [['red',1.45],['amber',1.27],['green',1.09]]){const material=new T.MeshBasicMaterial({color:'#38514a'}),light=mesh(new T.CircleGeometry(.058,12),material,g,0,y,-.076);light.rotation.y=Math.PI;lamps[colour]=material;}westSignalLamps.push({id,lamps});}
+westSignal(westGates.entry,'entry',-.75);westSignal(westGates.exit,'exit',-.74);westSignal(westGates.through,'through',-.65);
+const westExitClear=nearestDistance(busRoute,-7.9,-3.15)+1.0;
+function westDistanceToGate(id,distance,extent=0){const gate=westGates[id],route=id==='through'?carRoute:busRoute;let remaining=(gate.distance-distance)*gate.direction-extent;return((remaining+route.length/2)%route.length+route.length)%route.length-route.length/2;}
+function westJunctionHeld(id){if(id!=='bus'&&id!=='car')return false;const movement=id==='car'?'through':westDistanceToGate('entry',busService.distance,1.04)>-.25?'entry':'exit';const d=id==='car'?carDistance:busService.distance,remaining=westDistanceToGate(movement,d,id==='car'?.82:1.04);return !westBaySignal.permits(movement)&&remaining>=-.08&&remaining<.14;}
+function updateWestBaySignal(dt){
+ const p=busRoute.pose(busService.distance),car=carRoute.pose(carDistance),entry=westDistanceToGate('entry',busService.distance,1.04),exit=westDistanceToGate('exit',busService.distance,1.04);
+ let request=null;if(entry>=-.08&&entry<2.1)request='entry';else if(exit>=-.08&&exit<1.9&&entry<0)request='exit';
+ const clear=!(car.x< -6.7&&Math.abs(car.z)<5.5),busDone=westBaySignal.movement==='entry'?busService.phase==='dwell'&&busService.stops[busService.current].id==='hillside':busService.distance>westExitClear&&busService.distance<westExitClear+5;
+ if(!paused)westBaySignal.update(dt,{request,clear,busDone});
+ for(const id of ['entry','exit','through']){const held=id==='through'?westJunctionHeld('car'):westJunctionHeld('bus')&&(id==='entry'?entry>=-.08:entry<0);if(held&&!westBaySignal.lastHeld[id])westBaySignal.waits[id]++;westBaySignal.lastHeld[id]=held;}
+ for(const {id,lamps} of westSignalLamps){const green=westBaySignal.permits(id),amber=id==='through'&&westBaySignal.phase==='amber';lamps.red.color.set(!green&&!amber?'#db745c':'#38514a');lamps.amber.color.set(amber?'#ecc268':'#38514a');lamps.green.color.set(green?'#9bd77d':'#38514a');}
+}
+function westBaySnapshot(){return{phase:westBaySignal.phase,movement:westBaySignal.movement,entries:westBaySignal.entries,exits:westBaySignal.exits,waits:{...westBaySignal.waits},gates:Object.fromEntries(Object.entries(westGates).map(([id,g])=>[id,{x:+g.x.toFixed(3),z:+g.z.toFixed(3),width:g.width}])),leftTurnLane:true,approachLanes:3,medianIsland:true,busBaySeparator:true,leftGuideOnly:true,arrowDirections:['left','through'],busBay:true};}
+
+// A low, rounded median replaces the centre paint between the two turn openings.
+const westMedianRoute=new PlanarRoute(u=>roadCentreLine.pointAt((3.065+.255*u)/(Math.PI*2)));
+const westMedianWidth=u=>.28+1.07*Math.pow(Math.sin(Math.PI*u),2);
+function taperedMedian(route,widthAt,y,material,depth=0){const vertices=[],rows=[];for(let i=0;i<=80;i++){const p=route.pose(route.length*i/80),w=widthAt(i/80)/2;rows.push([[p.x-p.tz*w,y,p.z+p.tx*w],[p.x+p.tz*w,y,p.z-p.tx*w]])}const tri=(a,b,c)=>vertices.push(...a,...b,...c);for(let i=0;i<80;i++){const [a,b]=rows[i],[c,d]=rows[i+1];tri(a,c,b);tri(b,c,d);if(depth){const ab=[a[0],y-depth,a[2]],bb=[b[0],y-depth,b[2]],cb=[c[0],y-depth,c[2]],db=[d[0],y-depth,d[2]];tri(a,ab,c);tri(c,ab,cb);tri(b,d,bb);tri(d,db,bb);}}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.computeVertexNormals();return mesh(geo,material);}
+taperedMedian(westMedianRoute,westMedianWidth,1.19,M.cream,.14);taperedMedian(westMedianRoute,u=>westMedianWidth(u)-.12,1.203,M.sand);for(const d of [0,westMedianRoute.length]){const p=westMedianRoute.pose(d);cyl(.14,.14,.14,14,M.cream,root,p.x,1.12,p.z);cyl(.08,.08,.008,12,M.sand,root,p.x,1.202,p.z);}for(const u of [.10,.90]){const p=westMedianRoute.pose(westMedianRoute.length*u);cyl(.025,.03,.23,6,M.dark,root,p.x,1.31,p.z);ellipsoid(.045,M.orange,root,p.x,1.44,p.z,.75,.75,.4);}
+function leftEdge(path,d){const p=path.pose(d);return[p.x+p.tz*.47,p.z-p.tx*.47];}
+function dashedLeftGuide(path){for(let d=.12;d<path.length-.12;d+=.48){const points=[];for(let i=0;i<=5;i++)points.push(leftEdge(path,Math.min(path.length,d+.24*i/5)));paintStroke(points,.023,markingWhite,roadMarkings,1.081);}}
+dashedLeftGuide(westEntryPath);
+// The exit's single left guide ends on the inner stroke of the double-yellow line.
+const yellowJoinPose=roadCentreLine.pose(roadCentreLine.distanceAtParameter(3.50/(Math.PI*2))),yellowJoin={x:yellowJoinPose.x-yellowJoinPose.tz*.045,z:yellowJoinPose.z+yellowJoinPose.tx*.045};
+let guideJoinDistance=0,guideJoinError=Infinity;for(let i=0;i<=300;i++){const d=westExitPath.length*i/300,p=leftEdge(westExitPath,d),error=Math.hypot(p[0]-yellowJoin.x,p[1]-yellowJoin.z);if(error<guideJoinError){guideJoinError=error;guideJoinDistance=d;}}
+const guideCut=Math.max(.4,guideJoinDistance-.5),guideStart=leftEdge(westExitPath,guideCut),guideTangent=westExitPath.pose(guideCut),guideJoinCurve=new PlanarRoute(u=>bezierPoint({x:guideStart[0],z:guideStart[1]},{x:guideStart[0]+guideTangent.tx*.4,z:guideStart[1]+guideTangent.tz*.4},{x:yellowJoin.x-yellowJoinPose.tx*.35,z:yellowJoin.z-yellowJoinPose.tz*.35},yellowJoin,u));
+const exitLeftGuide=new PlanarRoute(u=>{const d=u*(guideCut+guideJoinCurve.length);if(d<=guideCut){const p=leftEdge(westExitPath,d);return{x:p[0],z:p[1]}}return guideJoinCurve.pose(d-guideCut)});
+for(let d=.12;d<exitLeftGuide.length-.3;d+=.48){const pts=[];for(let i=0;i<=5;i++){const p=exitLeftGuide.pose(Math.min(exitLeftGuide.length,d+.24*i/5));pts.push([p.x,p.z]);}paintStroke(pts,.023,markingWhite,roadMarkings,1.081);}const guideEnd=exitLeftGuide.pose(exitLeftGuide.length-.26);paintStroke([[guideEnd.x,guideEnd.z],[yellowJoin.x,yellowJoin.z]],.023,markingWhite,roadMarkings,1.081);
+
+// A separate island protects the recessed bus bay from opposing traffic.
+const bayMedianRoute=catmullRoute([[-12.25,.72],[-12.25,-.72]]);ribbon(bayMedianRoute,.50,1.19,M.cream,{depth:.14,samples:24});ribbon(bayMedianRoute,.36,1.202,M.sand,{samples:24});for(const z of [-.72,.72]){cyl(.25,.25,.14,14,M.cream,root,-12.25,1.12,z);cyl(.18,.18,.008,12,M.sand,root,-12.25,1.202,z);cyl(.025,.03,.22,6,M.dark,root,-12.25,1.31,z);ellipsoid(.043,M.orange,root,-12.25,1.44,z,.75,.75,.4);}
+
+// Exact stroke starts remove the sampling gap at the exit-guide / yellow-line joint.
+const yellowJoinLead=new PlanarRoute(u=>roadCentreLine.pointAt((3.50+.05*u)/(Math.PI*2)));
+for(const offset of [-.045,.045])paintLine(yellowJoinLead,offset,.025,1.080,markingYellow,{samples:20});
+
+// The keep-clear mesh follows the bicycle lane's arc and stays inside its green width.
+const keepClearZones=[];
+function paintStroke(points,width,material,parent=roadMarkings,y=1.105){const vertices=[];for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz)||1,nx=-dz/len*width/2,nz=dx/len*width/2,p=[a[0]+nx,y,a[1]+nz],q=[a[0]-nx,y,a[1]-nz],r=[b[0]+nx,y,b[1]+nz],t=[b[0]-nx,y,b[1]-nz];vertices.push(...p,...r,...q,...q,...r,...t)}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.computeVertexNormals();const m=mesh(geo,material,parent);m.castShadow=false;return m;}
+function cycleKeepClear(distance,length=1.8,width=.40){const centre=bikeRoute.pose(distance),map=(s,n)=>{const p=bikeRoute.pose(distance+s);return[p.x-p.tz*n,p.z+p.tx*n]},half=length/2,w=width/2;for(const n of [-w,w])paintStroke(Array.from({length:37},(_,i)=>map(-half+length*i/36,n)),.025,markingYellow);for(const s of [-half,half])paintStroke([map(s,-w),map(s,w)],.025,markingYellow);
+ for(const slope of [-1,1])for(let intercept=-w-half;intercept<w+half;intercept+=.25){const ends=[];for(const s of [-half,half]){const n=slope*s+intercept;if(n>=-w&&n<=w)ends.push([s,n]);}for(const n of [-w,w]){const s=(n-intercept)/slope;if(s>-half&&s<half)ends.push([s,n]);}if(ends.length===2){const [a,b]=ends;paintStroke(Array.from({length:9},(_,i)=>{const t=i/8;return map(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)}),.023,markingYellow);}}
+ keepClearZones.push({x:centre.x,z:centre.z,distance,length,width,style:'cycle-following'});}
+for(const z of [-2,2])cycleKeepClear(nearestDistance(bikeRoute,7.6,z));
+// A bus pictogram, painted directly on the ground, replaces all lettering.
+function busGroundMark(route,distance){const p=route.pose(distance),g=new T.Group();roadMarkings.add(g);g.position.set(p.x,0,p.z);g.rotation.y=Math.atan2(p.tx,p.tz);const stroke=points=>paintStroke(points,.030,markingWhite,g,1.113),outline=[];for(const [cx,cz,start] of [[.19,.23,0],[-.19,.23,Math.PI/2],[-.19,-.23,Math.PI],[.19,-.23,Math.PI*1.5]])for(let i=0;i<=6;i++){const a=start+i/6*Math.PI/2;outline.push([cx+.06*Math.cos(a),cz+.06*Math.sin(a)])}outline.push(outline[0]);stroke(outline);stroke([[-.19,.18],[.19,.18],[.19,-.02],[-.19,-.02],[-.19,.18]]);stroke([[0,.18],[0,-.02]]);for(const side of [-1,1]){stroke([[side*.17,-.29],[side*.17,-.36]]);const circle=Array.from({length:17},(_,i)=>{const a=i/16*Math.PI*2;return[side*.15+.025*Math.cos(a),-.16+.025*Math.sin(a)]});stroke(circle);}g.userData.busGroundMark=true;return g;}
+const busGroundMarks=[];
+for(const stop of busService.stops){const centre=busRoute.pose(stop.distance);busGroundMark(busRoute,stop.distance);busGroundMarks.push({id:stop.id,x:centre.x,z:centre.z,symbol:'bus'});}
+
+// Reserve the crossing before entry; neither road user waits inside the yellow box.
+const eastCycleConflicts=[-2,2].map(z=>({z,bus:nearestDistance(busRoute,7.6,z),bicycle:nearestDistance(bikeRoute,7.6,z),owner:null}));
+function conflictRemaining(route,target,distance){return((target-distance+route.length/2)%route.length+route.length)%route.length-route.length/2;}
+function updateEastCycleConflicts(){for(const c of eastCycleConflicts){const remaining={bus:conflictRemaining(busRoute,c.bus,busService.distance),bicycle:conflictRemaining(bikeRoute,c.bicycle,bikeDistance)},extent={bus:1.04,bicycle:.8};if(c.owner&&remaining[c.owner]<-extent[c.owner]-.95)c.owner=null;if(!c.owner){const near=id=>remaining[id]>-extent[id]-.95&&remaining[id]<extent[id]+1.5;if(near('bicycle'))c.owner='bicycle';else if(near('bus'))c.owner='bus';}}}
+function eastConflictHeld(id){if(id!=='bus'&&id!=='bicycle')return false;const route=id==='bus'?busRoute:bikeRoute,d=id==='bus'?busService.distance:bikeDistance,extent=id==='bus'?1.04:.8;return eastCycleConflicts.some(c=>{const gap=conflictRemaining(route,c[id],d)-extent-.9;return c.owner&&c.owner!==id&&gap>=-.08&&gap<.18});}
+
+let bikeDistance=.45,carDistance=carRoute.length*.65;
 const inWestZone=p=>p.x< -8.7&&Math.abs(p.z)<3.5;
 function shortestAngle(a){return Math.atan2(Math.sin(a),Math.cos(a))}
-function updateTraffic(dt){const westBus=busRoute.pose(busService.distance),westCar=carRoute.pose(carDistance),busApproach=inWestZone(busRoute.pose(busService.distance+1.6)),carApproach=inWestZone(carRoute.pose(carDistance-1.6));if(westReservation==='bus'&&!inWestZone(westBus)&&!busApproach)westReservation=null;if(westReservation==='car'&&!inWestZone(westCar)&&!carApproach)westReservation=null;if(!westReservation){if(inWestZone(westCar))westReservation='car';else if(inWestZone(westBus)||busApproach)westReservation='bus';else if(carApproach)westReservation='car'}const canMove=id=>!paused&&hover!==id&&active!==id&&!harborVehicleHeld(id)&&!(id==='bus'&&westReservation==='car'&&busApproach)&&!(id==='car'&&westReservation==='bus'&&carApproach);if(harborVehicleHeld('bus'))busService.speed=0;for(const [id,service] of [['train',trainService],['bus',busService],['drt',shuttleService]])if(canMove(id)){const ahead=shuttleService.route.pose(shuttleService.distance+1.45),at=shuttleService.route.pose(shuttleService.distance),walkerAtCrossing=Math.abs(activeWalker.position.z)<1.25;const crossingAhead=Math.min(Math.hypot(ahead.x-1.1,ahead.z),Math.hypot(at.x-1.1,at.z))<1.4;service.update(dt,id==='drt'&&walkerAtCrossing&&crossingAhead);}
+function updateTraffic(dt){updateWestBaySignal(dt);updateEastCycleConflicts();const canMove=id=>!paused&&hover!==id&&active!==id&&!harborVehicleHeld(id)&&!westJunctionHeld(id)&&!eastConflictHeld(id);if(harborVehicleHeld('bus')||westJunctionHeld('bus')||eastConflictHeld('bus'))busService.speed=0;for(const [id,service] of [['train',trainService],['bus',busService],['drt',shuttleService]])if(canMove(id)){const ahead=shuttleService.route.pose(shuttleService.distance+1.45),at=shuttleService.route.pose(shuttleService.distance),walkerAtCrossing=Math.abs(activeWalker.position.z)<1.25;const crossingAhead=Math.min(Math.hypot(ahead.x-1.1,ahead.z),Math.hypot(at.x-1.1,at.z))<1.4;service.update(dt,id==='drt'&&walkerAtCrossing&&crossingAhead);}
   const bp=busRoute.pose(busService.distance),sp=shuttleService.route.pose(shuttleService.distance),tp=railRoute.pose(trainService.distance);
   const train=vehicleGroups.train;train.position.x=tp.x;train.position.z=tp.z;train.rotation.y=0;trainCars.forEach(car=>{const p=railRoute.pose(trainService.distance+car.userData.offset);car.position.set(p.x-tp.x,0,p.z-tp.z);car.rotation.y=Math.atan2(p.tx,p.tz);if(canMove('train'))for(const w of car.userData.wheels||[])w.rotateY(dt*trainService.speed*3)});train.userData.hitProxy.rotation.y=Math.atan2(tp.tx,tp.tz);
   const bus=vehicleGroups.bus;bus.position.x=bp.x;bus.position.z=bp.z;bus.rotation.y=Math.atan2(bp.tx,bp.tz);
   const shuttle=vehicleGroups.drt;shuttle.position.x=sp.x;shuttle.position.z=sp.z;const desiredYaw=Math.atan2(sp.tx,sp.tz);shuttle.rotation.y+=shortestAngle(desiredYaw-shuttle.rotation.y)*(1-Math.exp(-dt*4));
-  const look=bikeRoute.pose(bikeDistance+1.25),here=bikeRoute.pose(bikeDistance),yieldToBus=Math.hypot(look.x-bp.x,look.z-bp.z)<1.65&&Math.hypot(here.x-bp.x,here.z-bp.z)<2.6;const cycling=canMove('bicycle')&&!yieldToBus;if(cycling)bikeDistance=(bikeDistance+dt*.74)%bikeRoute.length;const cp=bikeRoute.pose(bikeDistance),bike=vehicleGroups.bicycle;bike.position.x=cp.x;bike.position.z=cp.z;bike.rotation.y=Math.atan2(cp.tx,cp.tz)-Math.PI/2;animateCyclist(dt,cycling);
+  const look=bikeRoute.pose(bikeDistance+1.25),here=bikeRoute.pose(bikeDistance),yieldToBus=!eastCycleConflicts.some(c=>Math.abs(conflictRemaining(bikeRoute,c.bicycle,bikeDistance))<3)&&Math.hypot(look.x-bp.x,look.z-bp.z)<1.65&&Math.hypot(here.x-bp.x,here.z-bp.z)<2.6;const cycling=canMove('bicycle')&&!yieldToBus;if(cycling)bikeDistance=(bikeDistance+dt*.74)%bikeRoute.length;const cp=bikeRoute.pose(bikeDistance),bike=vehicleGroups.bicycle;bike.position.x=cp.x;bike.position.z=cp.z;bike.rotation.y=Math.atan2(cp.tx,cp.tz)-Math.PI/2;animateCyclist(dt,cycling);
   if(canMove('car'))carDistance-=dt*1.04;const ap=carRoute.pose(carDistance),car=vehicleGroups.car;car.position.x=ap.x;car.position.z=ap.z;car.rotation.y=Math.atan2(-ap.tx,-ap.tz);
   for(const [id,g] of Object.entries(vehicleGroups)){const p=experiences[id];p.position[0]=g.position.x;p.position[2]=g.position.z;if(id!=='train'&&id!=='bicycle'&&canMove(id)){const speed=id==='bus'?busService.speed:id==='drt'?shuttleService.speed:1.04;for(const w of g.userData.wheels||[])w.rotateY(dt*speed*3)}}
 }
-function transitSnapshot(){return {buffers:railBuffers,train:trainService.snapshot(),bus:busService.snapshot(),shuttle:shuttleService.snapshot(),stations:railStations.map(s=>({id:s.id,x:+railRoute.pose(s.distance).x.toFixed(3),z:+railRoute.pose(s.distance).z.toFixed(3),platform:{...s.platform,y:platformY,yaw:s.model.rotation.y}})),supports:supportClearances.map(p=>({...p,clearance:+p.clearance.toFixed(3)})),shuttleStops:shuttleStopIds,walkways:pedestrianSegments,crossings,rider:true,minimumOverhead:railY-.26,highestGroundVehicle:2.73};}
+function transitSnapshot(){return {keepClearZones,busGroundMarks,eastConflicts:eastCycleConflicts.map(c=>({z:c.z,owner:c.owner})),westJunction:westBaySnapshot(),buffers:railBuffers,train:trainService.snapshot(),bus:busService.snapshot(),shuttle:shuttleService.snapshot(),stations:railStations.map(s=>({id:s.id,x:+railRoute.pose(s.distance).x.toFixed(3),z:+railRoute.pose(s.distance).z.toFixed(3),platform:{...s.platform,y:platformY,yaw:s.model.rotation.y}})),supports:supportClearances.map(p=>({...p,clearance:+p.clearance.toFixed(3)})),shuttleStops:shuttleStopIds,walkways:pedestrianSegments,crossings,rider:true,minimumOverhead:railY-.26,highestGroundVehicle:2.73};}
 function onRoad(x,z){const outer=Math.hypot(x/9.2,z/7.6);return z< -8.3&&Math.abs(x)<5.5||Math.abs(x)<1.7&&z>5.2||outer>.86&&outer<1.14||routeDistance(bikeRoute,x,z)<.65||routeDistance(busBranch,x,z)<.85||routeDistance(westBusBranch,x,z)<.85||shuttleRoads.some(r=>routeDistance(r,x,z)<1.0)||roadSegments.some(([a,b])=>distanceToSegment(x,z,a,b)<.65)||routeDistance(railRoute,x,z)<1.6||x>4.9&&x<6.7&&z>-2&&z<2||x<-8.7||Math.abs(x)<1.6&&z>-.8&&z<3.2;}
 // A Jiufen-inspired destination on the far-west edge, outside the island's coastal circuit.
-const hillside=new T.Group();root.add(hillside);hillside.userData.place='tourism';
+const hillside=new T.Group();root.add(hillside);hillside.userData.place='tourism';hillside.position.x=-2.7;
 const hillStone=mat('#b5ad8a'),hillPlaster=mat('#d8bb87'),lanternRed=mat('#b75d42');
 let rock=cyl(3.7,2.7,2.4,11,M.soil,hillside,-11.8,-.7,-.2);rock.scale.z=1.12;
 let shore=cyl(4.05,4.2,.24,11,M.sand,hillside,-11.8,.74,-.2);shore.scale.z=1.12;
@@ -1666,8 +1769,8 @@ for(const x of [-1.05,1.05]){cyl(.095,.07,.14,8,M.orange,teaHouse,x,.1,.84);for(
 hillHouse(-13.8,.30,2.19,.95,.84,.85);hillHouse(-12.85,.39,2.19,.82,.9,.72,M.orange);
 hillHouse(-13.85,1.4,1.49,.8,.9,.78);hillHouse(-12.95,1.5,1.49,1.0,.85,.78,M.orange);
 // Narrow stone stair street and little landings stitch the terraces together.
-staircase(-11.95,2.45,-1.7,1.11,platformY,.52);
-footbridge([[-11.2,-1.9],[-12.35,-1.9]],.76);
+staircase(-14.65,2.45,-1.7,1.11,platformY,.52);
+footbridge([[-13.9,-1.9],[-15.05,-1.9]],.76);
 box(1.16,.07,.58,M.cream,hillside,-11.6,1.075,1.8);
 for(let i=0;i<5;i++)lantern(-11.57,1.72+i*.36,1.7-i*.73);
 beam([-11.57,2.08,1.7],[-11.57,3.52,-1.22],.013,M.dark,hillside);
@@ -1714,7 +1817,7 @@ for(const x of [-14.8,-13.55,-12.32]){
   cyl(.09,.065,.16,8,M.orange,rearOldStreet,x,3.84,-2.76);ellipsoid(.16,M.leaf2,rearOldStreet,x,4.03,-2.76,1,1.25,1);
 }
 // A small rear lane connects the station entrance to the old street's east landing.
-footbridge([[-12.06,-2.7],[-11.2,-2.7]],.45);
+footbridge([[-14.76,-2.7],[-13.9,-2.7]],.45);
 for(let i=0;i<8;i++)box(.29,.012,.32,i%3===0?M.sand:hillStone,rearOldStreet,-14.78+i*.34,3.766,-2.68);
 beam([-14.8,4.32,-2.7],[-12.15,4.32,-2.7],.012,teaTimber,rearOldStreet);
 for(const x of [-14.7,-14.2,-13.7,-13.2,-12.7,-12.2])lantern(x,4.17,-2.7,rearOldStreet,.48);
@@ -1725,18 +1828,22 @@ for(const [x,z] of [[-14.86,-2.1],[-14.9,-1.5],[-14.88,-.6],[-14.7,.5]]){
 }
 
 // Clouds sit beyond the hillside edge, leaving the station, bus bay and stair street visible.
-const cloudSea=new T.Group();root.add(cloudSea);const hillsideClouds=[],cloudGeometry=new T.SphereGeometry(1,10,6);
+const cloudSea=new T.Group();root.add(cloudSea);cloudSea.position.x=-2.7;const hillsideClouds=[],cloudGeometry=new T.SphereGeometry(1,10,6);
 const cloudDefs=[[-15.3,6.65,-1.9,1.22],[-14.8,6.5,2.55,1.18],[-13.7,6.9,-4.1,1.05],[-13.65,6.6,3.7,.95]];
 for(let bank=0;bank<cloudDefs.length;bank++){const [x,y,z,s]=cloudDefs[bank],group=new T.Group();cloudSea.add(group);group.position.set(x,y,z);const material=new T.MeshStandardMaterial({color:bank%2?'#f6f8ef':'#fffaf0',transparent:true,opacity:.56,depthWrite:false,roughness:1,flatShading:true});for(let i=0;i<8;i++){const a=i*2.399,r=.32+((i*7+bank*3)%5)*.12,puff=mesh(cloudGeometry,material,group,Math.cos(a)*r*1.55,Math.sin(i*1.7)*.12,Math.sin(a)*r*.8);puff.scale.set((.68+(i%3)*.18)*s,(.19+(i%4)*.045)*s,(.43+(i%2)*.16)*s);puff.castShadow=false;puff.receiveShadow=false;}hillsideClouds.push({group,material,origin:[x,y,z],phase:bank*1.7});}
 function updateHillside(t){for(const c of hillsideClouds){const [x,y,z]=c.origin;c.group.position.set(x+Math.sin(t*.16+c.phase)*.5,y+Math.sin(t*.22+c.phase)*.10,z+Math.cos(t*.11+c.phase)*.26);c.group.rotation.y=Math.sin(t*.055+c.phase)*.075;c.material.opacity=.53+Math.sin(t*.12+c.phase)*.045;}}
-function hillsideSnapshot(){return {mountainRidges:3,facetedMountain:true,teaHouseFloors:3,rearWindows:18,rearShops:2,rearLane:true,westStationBehind:true,cloudBanks:hillsideClouds.length,cloudPositions:hillsideClouds.map(c=>c.group.position.toArray().map(n=>+n.toFixed(3)))};}
+function hillsideSnapshot(){return {westwardOffset:2.7,mountainRidges:3,facetedMountain:true,teaHouseFloors:3,rearWindows:18,rearShops:2,rearLane:true,westStationBehind:true,cloudBanks:hillsideClouds.length,cloudPositions:hillsideClouds.map(c=>c.group.position.toArray().map(n=>+n.toFixed(3)))};}
 registerModel(hillside,'tourism',0,0,0);
+
+// Soft pink cherry trees frame the stair entrance, clear of the station and bus lanes.
+const cherryBark=mat('#7a6856'),cherryPetal=mat('#e8b5b6'),cherryLight=mat('#f4d5ca'),cherryShade=mat('#c98d9c');
+for(const [x,z,scale] of [[-12.8,2.8,.94],[-11,3.5,.88]]){const tree=new T.Group();hillside.add(tree);tree.position.set(x,1.0,z);tree.scale.setScalar(scale);cyl(.055,.09,1.14,7,cherryBark,tree,0,.57,0);for(const [i,side] of [-1,1].entries()){beam([0,.65,0],[side*.35,1.20,.10],.045,cherryBark,tree);beam([0,.79,0],[side*.18,1.45,-.24],.032,cherryBark,tree);}for(let i=0;i<10;i++){const a=i*2.399,r=.20+(i%3)*.15;ellipsoid(.36,[cherryPetal,cherryLight,cherryShade][i%3],tree,Math.cos(a)*r,1.24+(i%4)*.12,Math.sin(a)*r,1.10,.65,.92);}for(let i=0;i<14;i++){const a=i*2.399,r=.22+(i%5)*.13,petal=box(.045,.008,.025,i%2?cherryLight:cherryPetal,tree,Math.cos(a)*r,.014,Math.sin(a)*r);petal.rotation.y=a;}}
 
 
 // Shared shoreline geometry supports visible rolling surf and complete vessel circuits.
 function rayEllipse(angle,cx,cz,rx,rz){const dx=Math.cos(angle),dz=Math.sin(angle),a=dx*dx/(rx*rx)+dz*dz/(rz*rz),b=-2*(dx*cx/(rx*rx)+dz*cz/(rz*rz)),c=cx*cx/(rx*rx)+cz*cz/(rz*rz)-1,disc=b*b-4*a*c;return disc<0?0:Math.max(0,(-b+Math.sqrt(disc))/(2*a));}
 const shorePolygon=profile.map(p=>[p.x*12.46,p.y*10.36]);
-function shoreRadius(angle){const dx=Math.cos(angle),dz=Math.sin(angle);let radius=0;for(let i=0;i<shorePolygon.length;i++){const a=shorePolygon[i],b=shorePolygon[(i+1)%shorePolygon.length],ex=b[0]-a[0],ez=b[1]-a[1],cross=dx*ez-dz*ex;if(Math.abs(cross)<1e-8)continue;const r=(a[0]*ez-a[1]*ex)/cross,u=(a[0]*dz-a[1]*dx)/cross;if(r>=0&&u>=0&&u<=1)radius=Math.max(radius,r);}return Math.max(radius,rayEllipse(angle,-11.8,-.2,4.11,4.61),rayEllipse(angle,0,-11.7,7.0,4.2));}
+function shoreRadius(angle){const dx=Math.cos(angle),dz=Math.sin(angle);let radius=0;for(let i=0;i<shorePolygon.length;i++){const a=shorePolygon[i],b=shorePolygon[(i+1)%shorePolygon.length],ex=b[0]-a[0],ez=b[1]-a[1],cross=dx*ez-dz*ex;if(Math.abs(cross)<1e-8)continue;const r=(a[0]*ez-a[1]*ex)/cross,u=(a[0]*dz-a[1]*dx)/cross;if(r>=0&&u>=0&&u<=1)radius=Math.max(radius,r);}return Math.max(radius,rayEllipse(angle,-14.5,-.2,4.11,4.61),rayEllipse(angle,-11,0,5.45,6.32),rayEllipse(angle,-3.35,-11.7,7.0,4.2));}
 const coastSamples=128,coastDirections=Array.from({length:coastSamples+1},(_,i)=>{const a=i/coastSamples*Math.PI*2;return{x:Math.cos(a),z:Math.sin(a),r:shoreRadius(a)}}),shoreWaves=[];
 for(let band=0;band<4;band++){const geometry=new T.BufferGeometry(),array=new Float32Array((coastSamples+1)*6),indices=[];for(let i=0;i<coastSamples;i++){const a=i*2;indices.push(a,a+2,a+1,a+1,a+2,a+3)}geometry.setAttribute('position',new T.Float32BufferAttribute(array,3));geometry.setIndex(indices);const material=new T.MeshBasicMaterial({color:'#fffdf4',transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false}),wave=mesh(geometry,material,root);wave.castShadow=false;wave.receiveShadow=false;wave.frustumCulled=false;shoreWaves.push({geometry,material,band});}
 function updateCoast(t){oceanClock.value=t;for(const wave of shoreWaves){const phase=(wave.band/4+t*.055)%1,offset=.12+(1-phase)*3.8,width=.08+.06*phase,array=wave.geometry.attributes.position.array;for(let i=0;i<=coastSamples;i++){const p=coastDirections[i];for(let side=0;side<2;side++){const r=p.r+offset+(side?width:-width),index=i*6+side*3;array[index]=p.x*r;array[index+1]=SEA_LEVEL+.075+Math.sin(phase*Math.PI)*.012;array[index+2]=p.z*r;}}wave.geometry.attributes.position.needsUpdate=true;wave.material.opacity=(.3+.3*phase)*Math.min(1,phase*5)*Math.min(1,(1-phase)*7);}}
@@ -1783,7 +1890,7 @@ function updateHarborVessels(t,dt){for(const [id,vessel] of [['sailboat',boat],[
 const sailMoored=vesselServices.sailboat.phase==='dwell',ferryMoored=vesselServices.ferry.phase==='dwell';mooringLines.visible=sailMoored||ferryMoored;mooringGeometry.setDrawRange(sailMoored?0:4,sailMoored&&ferryMoored?8:sailMoored||ferryMoored?4:0);const points=[];for(const side of [-1,1])for(const end of [-1,1]){const anchor=new T.Vector3(side*.65,1.26,10.18+end*.7);root.localToWorld(anchor);const vessel=side<0?boat:mooredFerry,cleat=new T.Vector3(side<0?.35:-.54,side<0?.12:.34,end*.75);vessel.localToWorld(cleat);points.push(...anchor.toArray(),...cleat.toArray());}mooringGeometry.attributes.position.array.set(points);mooringGeometry.attributes.position.needsUpdate=true;}
 
 // Northern airport extension; the terminal and middle rail station share an upper concourse.
-const airportModel=new T.Group();root.add(airportModel);airportModel.userData.place='airport';
+const AIRPORT_X=-3.35,airportModel=new T.Group();root.add(airportModel);airportModel.position.x=AIRPORT_X;airportModel.userData.place='airport';
 const airportGrass=mat('#9fb777'),runwayMat=mat('#6d8077'),apronMat=mat('#c5c7af'),airportGlass=new T.MeshStandardMaterial({color:'#a6c9bc',transparent:true,opacity:.46,depthWrite:false,roughness:.4,flatShading:true});
 let airportRock=cyl(6.4,5.0,2.1,12,M.soil,airportModel,0,-.8,-11.7);airportRock.scale.z=.6;
 let airportShore=cyl(7.05,6.8,.24,12,M.sand,airportModel,0,.74,-11.7);airportShore.scale.z=.6;
@@ -1794,41 +1901,63 @@ for(const side of [-1,1]){for(let i=0;i<5;i++)box(.06,.012,.7,M.white,airportMod
 box(4.2,.04,1.2,apronMat,airportModel,1.5,.99,-11.85);const taxiWest=new PlanarRoute(u=>{const a=Math.PI/2+Math.PI*u;return{x:-2.65+.75*Math.cos(a),z:-12.55+.75*Math.sin(a)}}),taxiEast=new PlanarRoute(u=>{const a=-Math.PI/2+Math.PI*u;return{x:3.4+.75*Math.cos(a),z:-12.55+.75*Math.sin(a)}});ribbon(catmullRoute([[1.15,-11.8],[-2.65,-11.8]]),.65,1.015,apronMat,{samples:24});for(const route of [taxiWest,taxiEast])ribbon(route,.65,1.017,apronMat,{samples:64});
 for(let z=-11.75;z<-10.5;z+=.3)box(.025,.012,.14,M.orange,airportModel,3.5,1.042,z);for(let x=.65;x<1.7;x+=.2)box(.11,.012,.025,M.orange,airportModel,x,1.042,-11.8);
 // The shared concourse uses the railway's platform floor and roof height.
-box(4.4,.13,2.2,M.cream,airportModel,0,1.04,-9.65);box(4.1,.4,1.8,M.cream,airportModel,0,1.32,-9.65);box(4.3,.14,2.0,M.dark,airportModel,0,platformY-.07,-9.65);box(4.1,.25,1.8,M.cream,airportModel,0,platformY+.125,-9.65);box(4.52,.12,2.25,M.blue,airportModel,0,platformY+1.75,-9.65);
-for(const z of [-8.73,-10.57])for(let x=-1.7;x<=1.8;x+=.57){box(.43,.88,.04,airportGlass,airportModel,x,2.02,z);box(.44,.92,.04,airportGlass,airportModel,x,platformY+.8,z);box(.035,1.65,.055,M.dark,airportModel,x-.25,platformY+.82,z);}
-box(.68,1.25,.055,M.dark,airportModel,0,platformY+.625,-8.7);box(.52,1.07,.06,M.blue,airportModel,0,platformY+.57,-8.66);
-footbridge([[railStations[1].platform.x,railStations[1].platform.z],[0,-8.7]],1.0);box(1.17,.1,1.6,M.blue,airportModel,0,platformY+1.75,-7.98);
-for(const x of [-.48,.48])box(.035,1.65,.035,M.dark,airportModel,x,platformY+.82,-8.15);
+box(4.4,.13,2.2,M.cream,airportModel,0,1.04,-9.65);box(4.1,.07,1.8,M.cream,airportModel,0,1.075,-9.65);box(4.3,.14,2.0,M.dark,airportModel,0,platformY-.07,-9.65);for(const x of [-1.46,1.46])box(1.6,.12,2.25,M.blue,airportModel,x,platformY+1.75,-9.65);for(const z of [-8.75,-10.55])box(1.35,.12,.45,M.blue,airportModel,0,platformY+1.75,z);box(1.32,.035,1.34,airportGlass,airportModel,0,platformY+1.73,-9.65);
+for(const z of [-8.73,-10.57])for(let x=-1.7;x<=1.8;x+=.57){if(!(z> -9&&Math.abs(x)<.65)&&!(z< -10&&x>.7&&x<1.7))box(.43,.88,.04,airportGlass,airportModel,x,2.02,z);if(z< -10||x<-.8){box(.44,.92,.04,airportGlass,airportModel,x,platformY+.8,z);box(.035,1.65,.055,M.dark,airportModel,x-.25,platformY+.82,z);}}
+// Open concourse portals replace the solid doorway and raised floor block.
+for(const x of [-.58,.58,1.1,1.88])box(.045,1.62,.055,M.dark,airportModel,x,platformY+.81,-8.72);box(4.1,.08,.07,M.cream,airportModel,0,platformY+1.66,-8.72);
+// A gently curved, level concourse links the north rail platform to the relocated terminal.
+const airportLinkRoute=catmullRoute([[railStations[1].platform.x,railStations[1].platform.z-.08],[railStations[1].platform.x,-7.75],[AIRPORT_X,-8.20],[AIRPORT_X,-8.72]]);
+ribbon(airportLinkRoute,1.0,platformY,M.cream,{depth:.13,samples:112});
+const airportLinkRoof=new PlanarRoute(u=>airportLinkRoute.pose(.55+(airportLinkRoute.length-.80)*u));ribbon(airportLinkRoof,1.14,platformY+1.75,M.blue,{depth:.08,samples:96});
+for(const side of [-1,1]){class LinkGuard extends T.Curve{getPoint(u,out=new T.Vector3()){const p=airportLinkRoute.pose(.55+(airportLinkRoute.length-.70)*u);return out.set(p.x-p.tz*side*.51,platformY+.43,p.z+p.tx*side*.51)}}mesh(new T.TubeGeometry(new LinkGuard(),72,.018,5,false),M.dark);for(let d=.55;d<airportLinkRoute.length-.2;d+=.55){const p=airportLinkRoute.pose(d);box(.025,.42,.025,M.dark,root,p.x-p.tz*side*.51,platformY+.21,p.z+p.tx*side*.51);}for(const d of [.85,2.35,airportLinkRoute.length-.5]){const p=airportLinkRoute.pose(d);box(.035,1.65,.035,M.dark,root,p.x-p.tz*side*.57,platformY+.825,p.z+p.tx*side*.57);}}
+// Warm waiting lounges flank a clear central aisle.
+const airportSeats=[];
+for(const x of [-1.42,-.95,.95,1.42]){const z=-9.45;box(.35,.08,.42,M.blue,airportModel,x,platformY+.39,z);box(.35,.43,.07,M.blue,airportModel,x,platformY+.63,z-.19);for(const side of [-1,1]){box(.035,.32,.035,M.dark,airportModel,x+side*.13,platformY+.18,z);box(.035,.06,.36,M.cream,airportModel,x+side*.18,platformY+.51,z);}airportSeats.push({x:x+AIRPORT_X,z});}
+box(.86,.57,.34,M.cream,airportModel,1.25,platformY+.285,-10.12);box(.96,.065,.42,M.wood,airportModel,1.25,platformY+.60,-10.12);box(.27,.23,.035,M.dark,airportModel,1.25,platformY+.76,-10.08);box(.23,.17,.04,M.blue,airportModel,1.25,platformY+.77,-10.055);
+// Compact luggage trolley and two suitcases beside the service area.
+box(.48,.035,.38,metal,airportModel,-1.40,platformY+.16,-10.13);for(const x of [-1.61,-1.19]){beam([x,platformY+.15,-10.25],[x,platformY+.54,-10.25],.018,M.dark,airportModel);for(const z of [-10.25,-10.01])ellipsoid(.045,tyre,airportModel,x,platformY+.055,z);}beam([-1.61,platformY+.54,-10.25],[-1.19,platformY+.54,-10.25],.018,M.dark,airportModel);box(.20,.29,.24,M.orange,airportModel,-1.50,platformY+.31,-10.1);box(.18,.22,.22,M.blue,airportModel,-1.27,platformY+.28,-10.1);
+box(.72,.008,1.35,mat('#c8d5bb'),airportModel,0,platformY+.006,-9.45);
+for(const x of [-1.75,1.75]){cyl(.11,.08,.22,8,M.cream,airportModel,x,platformY+.11,-8.98);ellipsoid(.19,M.leaf2,airportModel,x,platformY+.39,-8.98,.8,1.3,.8);}
+function airportTerminalSnapshot(){return{offsetX:AIRPORT_X,entranceWidth:1.08,bridgeFloor:platformY,terminalFloor:platformY,connected:true,floors:2,seats:airportSeats.length+2,groundReception:true,baggageBelt:true,serviceCounter:true,luggageTrolley:true,skylight:true};}
+
+// Ground-floor reception, waiting seats and a compact baggage belt keep the lobby occupied.
+const airportGroundY=1.11;
+box(.80,.62,.36,M.cream,airportModel,-1.25,airportGroundY+.31,-9.60);box(.90,.06,.43,M.wood,airportModel,-1.25,airportGroundY+.65,-9.60);box(.26,.23,.035,M.dark,airportModel,-1.25,airportGroundY+.80,-9.55);box(.21,.17,.04,M.blue,airportModel,-1.25,airportGroundY+.81,-9.525);
+for(const x of [.95,1.43]){box(.35,.08,.42,M.blue,airportModel,x,airportGroundY+.39,-9.4);box(.35,.43,.07,M.blue,airportModel,x,airportGroundY+.63,-9.59);for(const side of [-1,1])box(.035,.35,.035,M.dark,airportModel,x+side*.13,airportGroundY+.175,-9.4);}
+box(1.24,.29,.36,M.cream,airportModel,0,airportGroundY+.145,-10.10);box(1.17,.045,.30,tyre,airportModel,0,airportGroundY+.31,-10.10);for(let i=0;i<3;i++){const x=-.36+i*.35;box(.22,.24,.20,[M.orange,M.blue,M.sand][i],airportModel,x,airportGroundY+.45,-10.10);box(.07,.035,.025,M.dark,airportModel,x,airportGroundY+.58,-10.10);}
+
 for(const x of [-1.96,1.96])for(const z of [-8.78,-10.52])box(.075,platformY-1.1,.075,M.cream,airportModel,x,(platformY+1.1)/2,z);
 // Ground-side airport doors open onto the apron; a modest tower overlooks the runway.
-box(.65,.9,.055,M.dark,airportModel,1.15,1.58,-10.58);box(.6,.035,.38,M.cream,airportModel,1.15,1.12,-10.85);
+for(const x of [.79,1.51])box(.045,1.9,.055,M.dark,airportModel,x,2.06,-10.58);box(.78,.07,.055,M.cream,airportModel,1.15,3.04,-10.58);box(.78,.035,.38,M.cream,airportModel,1.15,1.12,-10.85);
 box(.55,3.7,.6,M.cream,airportModel,3.25,2.94,-9.45);box(.99,.64,.94,M.blue,airportModel,3.25,5.1,-9.45);box(1.1,.1,1.05,M.dark,airportModel,3.25,5.47,-9.45);for(const x of [2.83,3.67])box(.035,.66,.035,M.dark,airportModel,x,5.12,-9.02);cyl(.025,.025,.77,6,M.dark,airportModel,3.25,5.9,-9.45);ellipsoid(.055,M.orange,airportModel,3.25,6.31,-9.45);
 for(let x=-3.6;x<=3.6;x+=.6){cyl(.022,.022,.32,5,M.dark,airportModel,x,1.12,-14.3);if(x<3.5)beam([x,1.26,-14.3],[x+.6,1.26,-14.3],.012,M.cream,airportModel);}
-for(const [x,z] of [[4.45,-10.2]]){cyl(.055,.085,.6,6,M.wood,airportModel,x,1.24,z);ellipsoid(.42,M.leaf,airportModel,x,1.78,z,1,1.2,1);}
+for(const [x,z] of [[-5,-10.2]]){cyl(.055,.085,.6,6,M.wood,airportModel,x,1.24,z);ellipsoid(.42,M.leaf,airportModel,x,1.78,z,1,1.2,1);}
 registerModel(airportModel,'airport',0,0,0);
 // One aircraft performs an infrequent taxi/takeoff/return/landing cycle.
-const airportFlight=new AirportFlight(),aircraft=new T.Group();root.add(aircraft);const aircraftSkin=mat('#fff5dd'),aircraftTrim=mat('#668f86'),aircraftWheels=[];
+const airportFlight=new AirportFlight(),aircraft=new T.Group();root.add(aircraft);aircraft.scale.setScalar(1.5);const aircraftSkin=mat('#fff5dd'),aircraftTrim=mat('#668f86'),aircraftWheels=[];
 const fuselage=cyl(.125,.105,1.18,10,aircraftSkin,aircraft,0,.25,0);fuselage.rotation.z=Math.PI/2;ellipsoid(.14,aircraftSkin,aircraft,.62,.25,0,1.3,.8,.85);ellipsoid(.1,M.blue,aircraft,.52,.31,0,1.35,.5,.9);
 function airplanePanel(vertices,material){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.computeVertexNormals();return mesh(geo,material,aircraft)}
 const wingMat=aircraftSkin.clone();wingMat.side=T.DoubleSide;const finMat=aircraftTrim.clone();finMat.side=T.DoubleSide;
 for(const side of [-1,1]){airplanePanel([.12,.23,side*.08,-.17,.23,side*.8,-.37,.23,side*.73,.12,.23,side*.08,-.37,.23,side*.73,-.24,.23,side*.08],wingMat);airplanePanel([-.42,.3,side*.06,-.62,.3,side*.37,-.76,.3,side*.33],finMat);const engine=cyl(.055,.055,.25,8,M.dark,aircraft,-.1,.14,side*.31);engine.rotation.z=Math.PI/2;for(const x of [-.35,-.15,.05,.25])ellipsoid(.026,M.blue,aircraft,x,.3,side*.114,1,.8,.25);}
 airplanePanel([-.45,.32,0,-.68,.75,0,-.79,.32,0],finMat);for(const [x,z] of [[-.33,-.14],[-.33,.14],[.42,0]]){const w=cyl(.05,.05,.035,8,tyre,aircraft,x,.05,z);w.rotation.x=Math.PI/2;aircraftWheels.push(w)}
 registerModel(aircraft,'aircraft',1.8,1.0,1.8);
-function updateAirport(dt){if(!paused)airportFlight.update(dt);const p=airportFlight.pose();aircraft.visible=p.visible;aircraft.position.set(p.x,p.y,p.z);aircraft.rotation.set(0,p.yaw,p.pitch);experiences.aircraft.position=[p.x,p.y,p.z];for(const wheel of aircraftWheels)wheel.visible=p.y<2.4;}
+function updateAirport(dt){if(!paused)airportFlight.update(dt);const p=airportFlight.pose();aircraft.visible=p.visible;aircraft.position.set(p.x+AIRPORT_X,p.y,p.z);aircraft.rotation.set(0,p.yaw,p.pitch);experiences.aircraft.position=[p.x+AIRPORT_X,p.y,p.z];for(const wheel of aircraftWheels)wheel.visible=p.y<2.4;}
 
 // A double-sided, illuminated departure board beside the airport terminal.
-const airportCityModel=new T.Group();airportModel.add(airportCityModel);airportCityModel.position.set(-3.35,1.05,-9.15);
+const airportCityModel=new T.Group();airportModel.add(airportCityModel);airportCityModel.position.set(-3.3,1.05,-9.15);airportCityModel.scale.setScalar(.82);
 box(2.32,.08,.46,M.cream,airportCityModel,0,.04,0);for(const x of [-.81,.81])box(.07,.6,.09,M.dark,airportCityModel,x,.36,0);
 box(2.22,1.18,.15,M.dark,airportCityModel,0,1.15,0);box(2.27,.05,.18,M.sand,airportCityModel,0,1.755,0);
 const airportBoardCanvas=document.createElement('canvas');airportBoardCanvas.width=1024;airportBoardCanvas.height=512;const airportBoardContext=airportBoardCanvas.getContext?.('2d'),airportBoardTexture=new T.CanvasTexture(airportBoardCanvas);airportBoardTexture.colorSpace=T.SRGBColorSpace;
 const airportBoardMaterial=new T.MeshBasicMaterial({map:airportBoardTexture});
+box(1.06,.55,.055,M.dark,airportModel,0,2.52,-10.48);mesh(new T.PlaneGeometry(.98,.49),airportBoardMaterial,airportModel,0,2.52,-10.447).castShadow=false;
+box(1.40,.74,.065,M.dark,airportModel,0,platformY+1.06,-10.48);mesh(new T.PlaneGeometry(1.30,.65),airportBoardMaterial,airportModel,0,platformY+1.06,-10.441).castShadow=false;
 for(const side of [-1,1]){const screen=mesh(new T.PlaneGeometry(2.10,1.05),airportBoardMaterial,airportCityModel,0,1.15,side*.081);if(side<0)screen.rotation.y=Math.PI;screen.castShadow=false;screen.receiveShadow=false;}
 registerModel(airportCityModel,'airport',2.35,1.83,.45);
 let airportBoardElapsed=0;
 function drawAirportCityBoard(){const c=airportBoardContext;if(!c)return;c.fillStyle='#173e3e';c.fillRect(0,0,1024,512);c.strokeStyle='#54776b';c.lineWidth=2;c.strokeRect(15,15,994,482);c.fillStyle='#f5eed6';c.font='600 36px Arial';c.fillText('JOURNEY DEPARTURES',54,70);c.fillStyle='#c6ccb2';c.font='18px Arial';c.fillText('A JOURNEY THROUGH MY CITIES',55,105);c.fillStyle='#c1cbb8';c.font='22px Arial';for(const [label,x] of [['TIME',54],['DESTINATION',288],['AIRLINE',807]])c.fillText(label,x,158);
   airportCityRows.forEach((r,i)=>{const y=220+i*72;if(i===airportCityActive){c.fillStyle='#2e5c50';c.fillRect(32,y-42,960,63);}c.strokeStyle='#3b6056';c.beginPath();c.moveTo(49,y+25);c.lineTo(974,y+25);c.stroke();c.fillStyle='#f3c578';c.font='600 35px monospace';c.fillText(r.time,54,y);c.fillStyle='#fff9e5';c.font='600 34px Arial';c.fillText(r.destination,288,y);c.font='600 29px monospace';c.fillStyle='#e4eacb';c.fillText(r.airline,807,y);if(i===airportCityActive){c.fillStyle='#edc17a';c.beginPath();c.arc(249,y-12,5,0,Math.PI*2);c.fill();}});airportBoardTexture.needsUpdate=true;
 }
-function updateAirportCityBoard(dt){if(paused)return;airportBoardElapsed+=dt;if(airportBoardElapsed>=10){airportBoardElapsed%=10;airportCityActive=(airportCityActive+1)%airportCityRows.length;const row=airportCityRows[airportCityActive];row.time=randomJourneyTime(row.time);airportCityChanges++;drawAirportCityBoard();refreshAirportCityPanel();}}
+function updateAirportCityBoard(dt){if(paused)return;airportBoardElapsed+=dt;if(airportBoardElapsed>=10){airportBoardElapsed%=10;airportCityActive=(airportCityActive+1)%airportCityRows.length;rotateAirportJourneys();airportCityChanges++;drawAirportCityBoard();refreshAirportCityPanel();}}
 drawAirportCityBoard();
 
 // Small trees, shrubs, stones and a harbour make the island a place to wander.
@@ -1918,9 +2047,9 @@ function atmosphereSnapshot(){return {...atmosphere.snapshot(),cloudCount:skyClo
 
 let viewWidth=1,viewHeight=1,viewLeft=0,viewTop=0;
 function measureView(){const r=container.getBoundingClientRect();viewWidth=r.width;viewHeight=r.height;viewLeft=r.left;viewTop=r.top;camera.aspect=viewWidth/viewHeight;camera.fov=38;camera.updateProjectionMatrix();renderer.setSize(viewWidth,viewHeight);}
-function fitRadius(){return innerWidth<=640?Math.max(34,30/Math.max(camera.aspect,.3)):Math.max(34,36/Math.max(camera.aspect,.45));}
+function fitRadius(){return innerWidth<=640?Math.max(34,32/Math.max(camera.aspect,.3)):Math.max(34,38/Math.max(camera.aspect,.45));}
 function resize(){measureView();if(followTarget)return;if(!active)overview();else focusBuilding(active)}
-function overview(){measureView();targetTheta=.73;targetPhi=1.35;targetRadius=fitRadius();desiredTarget.set(-1.1,.6,-1.5);desiredOffset.set(0,-.025)}
+function overview(){measureView();targetTheta=.73;targetPhi=1.35;targetRadius=fitRadius();desiredTarget.set(-1.7,.6,-1.5);desiredOffset.set(0,-.025)}
 // A detail-panel visit returns to the user's pre-visit view, including chained panels.
 let savedView=null;
 const cameraView=()=>({theta:targetTheta,phi:targetPhi,radius:targetRadius,target:desiredTarget.toArray(),offset:desiredOffset.toArray()});
@@ -1940,7 +2069,7 @@ function followDescriptor(id){
   if(id==='sailboat'||id==='ferry')return {model:id==='sailboat'?boat:mooredFerry,eye:[0,id==='sailboat'?1.5:1.45,.7],forward:[0,0,1]};
   const model=vehicleGroups[id];return model?{model,eye:[0,id==='car'?.82:1.03,id==='bus'?.82:.65],forward:[0,0,1]}:null;
 }
-const obstructionGroups=[...Object.values(buildings),hillside,airportModel,harborModel,interchangeModel,westBusStopModel,...railStations.map(s=>s.model)].map(group=>{group.updateWorldMatrix(true,true);const meshes=[];group.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material)&&o.material.opacity>.5){o.geometry.computeBoundingBox();meshes.push(o);}});return {group,meshes,bounds:new T.Box3().setFromObject(group),origin:group.getWorldPosition(new T.Vector3())};});
+const obstructionGroups=[...Object.values(buildings),hillside,airportModel,harborModel,interchangeModel,westBusStopModel,westJunctionModel,...railStations.map(s=>s.model)].map(group=>{group.updateWorldMatrix(true,true);const meshes=[];group.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material)&&o.material.opacity>.5){o.geometry.computeBoundingBox();meshes.push(o);}});return {group,meshes,bounds:new T.Box3().setFromObject(group),origin:group.getWorldPosition(new T.Vector3())};});
 const obstructionBox=new T.Box3(),obstructionDelta=new T.Vector3(),obstructionHit=new T.Vector3();
 function restoreOcclusions(){for(const [object,fade] of occlusionFades){object.material=fade.original;fade.material.dispose();}occlusionFades.clear();}
 function fadeObstruction(object){let fade=occlusionFades.get(object);if(!fade){const original=object.material,material=original.clone();material.transparent=true;material.depthWrite=false;material.opacity=Math.min(.12,original.opacity);object.material=material;fade={original,material,opacity:material.opacity};occlusionFades.set(object,fade);}return fade;}
