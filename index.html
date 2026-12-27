@@ -1013,16 +1013,24 @@ input:where([type='button'], [type='reset'], [type='submit']),
 
 .music-controls{display:flex;align-items:center;gap:10px;pointer-events:auto;padding:5px 13px 5px 6px;border:1px solid #fff9;border-radius:28px;background:#fffdf4ba;backdrop-filter:blur(12px)}.music-toggle{display:flex;align-items:center;gap:8px;min-height:34px;border:0;border-radius:22px;padding:4px 9px;background:transparent;font-size:10px;white-space:nowrap}.music-toggle:hover,.music-toggle[aria-pressed=true]{background:#dce7dd}.music-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.music-controls input{width:65px;height:24px;accent-color:#476f60;cursor:pointer}.music-toggle:disabled{cursor:wait;opacity:.6}.music-controls input:focus-visible{outline:2px solid #c76245;outline-offset:3px;border-radius:5px}
 @media(max-width:640px){.music-controls{gap:3px;padding:3px 7px 3px 3px}.music-toggle{padding:2px 5px;min-height:29px;gap:4px}.music-toggle svg{width:17px;height:17px}.music-label{display:none}.music-controls input{width:46px}.bottom{gap:6px}.controls{flex-shrink:0}}
+
+.building-drawer{display:contents}.drawer-handle{display:none}
+@media(max-width:640px){
+.building-drawer{display:block;position:fixed;inset:auto 0 0;z-index:7;pointer-events:auto;background:linear-gradient(135deg,#fffdf4f5,#e9f0e5f5);border:1px solid #ffffffd9;border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px #244b4315;backdrop-filter:blur(22px);transform:translateY(calc(100% - 44px - env(safe-area-inset-bottom)));transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+body.destinations-open .intro{z-index:8}.building-drawer.is-open{transform:translateY(0)}.drawer-handle{display:flex;align-items:center;justify-content:center;position:relative;gap:12px;width:100%;height:44px;border:0;border-radius:22px 22px 0 0;background:transparent;font-size:11px;font-weight:600;letter-spacing:.03em;touch-action:none;padding:11px 16px 0}.drawer-grip{position:absolute;width:32px;height:3px;top:7px;left:calc(50% - 16px);border-radius:4px;background:#9eb6a8}.drawer-chevron{font-size:20px;line-height:1;transition:transform .25s}.building-drawer.is-open .drawer-chevron{transform:rotate(180deg)}
+.intro .building-drawer .nav{position:static;display:grid;grid-template-columns:1fr;gap:3px;margin:0;padding:5px 16px 14px;max-height:65dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}.intro .building-drawer .nav button{width:100%;min-height:49px;flex-direction:row;text-align:left;justify-content:flex-start;gap:13px;padding:8px 11px;background:#ffffff59;border-color:#d3dfd066;backdrop-filter:none}.intro .building-drawer .nav .num{width:28px;height:28px;font-size:11px}.intro .building-drawer .nav strong{font-size:14px}.intro .building-drawer .nav small{font-size:10px;margin-top:2px}.intro .building-drawer .nav .arrow{display:block;margin-left:auto}.intro .building-drawer .nav button:hover{transform:none;background:#e3ebd8}
+.bottom{bottom:calc(54px + env(safe-area-inset-bottom))}.mode-dock{bottom:calc(105px + env(safe-area-inset-bottom))}#world{bottom:calc(178px + env(safe-area-inset-bottom))}body.panel-open .building-drawer{visibility:hidden}
+}
 </style>
 </head>
 <body>
 <div id="world" aria-label="Interactive low-poly island. Drag to orbit, scroll or pinch to zoom. Use the navigation buttons to explore each building."></div>
 <header class="topbar"><a class="brand no-underline text-ink" href="#" id="brand-home" aria-label="Robert Yeh, return to island overview"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="16" rx="3"/><path d="M5 11h14M12 3v8M8 15h1m6 0h1M7 19v3m10-3v3"/></svg></span><span><strong><span class="chinese-name">葉家榮</span> CHIA-JUNG (ROBERT) YEH</strong><small>Transport researcher</small></span></a><div class="top-right"><a class="contact" href="mailto:chia-jung.yeh@sydney.edu.au">Let’s connect ↗</a></div></header>
-<main class="intro"><div class="eyebrow">A little island. A world of connections.</div><h1>Better journeys.<br> <em>Shared futures.</em></h1><p>I explore how data, people and places connect — building more accessible and sustainable transport systems.</p><nav class="nav" aria-label="Explore the island">
+<main class="intro"><div class="eyebrow">A little island. A world of connections.</div><h1>Better journeys.<br> <em>Shared futures.</em></h1><p>I explore how data, people and places connect — building more accessible and sustainable transport systems.</p><section class="building-drawer" id="building-drawer" aria-label="Island destinations"><button class="drawer-handle" id="drawer-handle" type="button" aria-expanded="false" aria-controls="building-list"><span class="drawer-grip" aria-hidden="true"></span><span>Explore the island</span><span class="drawer-chevron" aria-hidden="true">⌃</span></button><nav class="nav" id="building-list" aria-label="Explore the island">
 <button data-place="lighthouse" aria-controls="detail" aria-expanded="false"><span class="num">01</span><span><strong>The Lighthouse</strong><small>Education & experience</small></span><span class="arrow">↗</span></button>
 <button data-place="studio" aria-controls="detail" aria-expanded="false"><span class="num">02</span><span><strong>The Studio</strong><small>Research projects</small></span><span class="arrow">↗</span></button>
 <button data-place="gallery" aria-controls="detail" aria-expanded="false"><span class="num">03</span><span><strong>The Gallery</strong><small>Publications</small></span><span class="arrow">↗</span></button>
-<button data-place="hall" aria-controls="detail" aria-expanded="false"><span class="num">04</span><span><strong>Academic Hall</strong><small>Teaching & learning</small></span><span class="arrow">↗</span></button><button data-place="lab" aria-controls="detail" aria-expanded="false"><span class="num">05</span><span><strong>The Laboratory</strong><small>Methods & interests</small></span><span class="arrow">↗</span></button></nav></main>
+<button data-place="hall" aria-controls="detail" aria-expanded="false"><span class="num">04</span><span><strong>Academic Hall</strong><small>Teaching & learning</small></span><span class="arrow">↗</span></button><button data-place="lab" aria-controls="detail" aria-expanded="false"><span class="num">05</span><span><strong>The Laboratory</strong><small>Methods & interests</small></span><span class="arrow">↗</span></button></nav></section></main>
 <div class="labels" id="labels" aria-label="Island landmarks"><svg id="label-connectors" aria-hidden="true"></svg></div><div class="landmark transport-tooltip" id="transport-tooltip" hidden></div><div class="compass" aria-hidden="true"><i id="compass-arrow">⌖</i></div>
 <div class="scene-title"><div class="line"></div><p>An island of ideas.</p><small>Five places to get to know my work</small></div><div class="island-caption">Connected by curiosity · Driven by purpose</div>
 <nav class="mode-dock" aria-label="Explore research by transport mode"><span class="dock-title">RESEARCH IN MOTION</span><div><button data-place="bicycle" aria-controls="detail" aria-expanded="false" aria-label="Explore Bike research"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 5-10 5 10H5m5-10h4m1 10 3-13h3"/></svg><span>Bike</span></button><button data-place="train" aria-controls="detail" aria-expanded="false" aria-label="Explore Rail research"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="16" rx="3"/><path d="M5 10h14M12 2v8m-5 12 3-4m7 4-3-4"/><path d="M8 14h1m6 0h1"/></svg><span>Rail</span></button><button data-place="bus" aria-controls="detail" aria-expanded="false" aria-label="Explore Bus research"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="16" rx="3"/><path d="M3 11h18M12 3v8M6 19v3m12-3v3m-12-7h2m8 0h2"/></svg><span>Bus</span></button><button data-place="drt" aria-controls="detail" aria-expanded="false" aria-label="Explore On-demand Transport research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12l6 7v6H3V6m12 0v7h6M3 12h12"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg><span>DRT</span></button><button data-place="car" aria-controls="detail" aria-expanded="false" aria-label="Explore Road safety research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 3-6h12l3 6v8H3v-8m0 0h18M6 19v3m12-3v3m-12-7h2m8 0h2"/></svg><span>Road safety</span></button><button data-place="activeTravel" aria-controls="detail" aria-expanded="false" aria-label="Explore walking and sidewalk research"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m9 21 3-7 4 7M6 12l4-5 4 3 5 2m-9-5 2 7"/></svg><span>Walking</span></button><button data-place="tourism" aria-controls="detail" aria-expanded="false" aria-label="Explore travel and tourism research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 21 7-14 4 7 3-9 6 16H2m3-1h14M7 16h5M15 10h3"/></svg><span>Travel</span></button></div></nav>
@@ -1241,7 +1249,7 @@ contact:{number:'HELLO',name:'Robert · Contact',title:'Let’s connect.',subtit
 let active=null,lastTrigger=null,focusBuilding=()=>{},resetCamera=()=>{},rememberCamera=()=>{},restoreCamera=()=>{},changeZoom=()=>{},setHover=()=>{},paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const panel=document.getElementById('detail');
 function openPlace(id,trigger){const p=places[id]||experiences[id];if(!p)return;if(!active)rememberCamera();lastTrigger=trigger||document.querySelector(`[data-place="${id}"]`)||document.getElementById('reset');active=id;document.getElementById('panel-kicker').textContent=`${p.number} / ${p.name}`;document.getElementById('panel-title').textContent=p.title;document.getElementById('panel-subtitle').textContent=p.subtitle;document.getElementById('panel-body').innerHTML=p.body;document.getElementById('panel-body').scrollTop=0;panel.inert=false;panel.classList.add('open');document.body.classList.add('panel-open');document.querySelectorAll('[data-place]').forEach(b=>{b.setAttribute('aria-expanded',String(b.dataset.place===id));b.classList.toggle('active',b.dataset.place===id)});focusBuilding(id);document.getElementById('panel-title').focus({preventScroll:true});document.getElementById('announcement').textContent=`Opened ${p.name}`;}
-function closePanel(returnFocus=true){panel.classList.remove('open');panel.inert=true;document.body.classList.remove('panel-open');active=null;document.querySelectorAll('[data-place]').forEach(b=>{b.setAttribute('aria-expanded','false');b.classList.remove('active')});restoreCamera();if(returnFocus&&lastTrigger)lastTrigger.focus({preventScroll:true});}
+function closePanel(returnFocus=true){panel.classList.remove('open');panel.inert=true;document.body.classList.remove('panel-open');active=null;document.querySelectorAll('[data-place]').forEach(b=>{b.setAttribute('aria-expanded','false');b.classList.remove('active')});restoreCamera();if(returnFocus&&lastTrigger){const returnTarget=innerWidth<=640&&lastTrigger.closest?.('.nav')&&document.getElementById('building-list').inert?document.getElementById('drawer-handle'):lastTrigger;returnTarget.focus({preventScroll:true});}}
 document.querySelectorAll('.nav [data-place],.mode-dock [data-place]').forEach(b=>b.onclick=()=>openPlace(b.dataset.place,b));
 document.querySelector('.contact').onclick=e=>{e.preventDefault();openPlace('contact',e.currentTarget)};
 document.getElementById('close').onclick=()=>closePanel();document.getElementById('reset').onclick=()=>{closePanel(false);resetCamera()};document.getElementById('brand-home').onclick=e=>{e.preventDefault();closePanel(false);resetCamera()};document.getElementById('next').onclick=()=>{let keys=Object.keys(places);openPlace(keys[(keys.indexOf(active)+1)%keys.length])};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)closePanel()});document.getElementById('zoom-in').onclick=()=>changeZoom(.86);document.getElementById('zoom-out').onclick=()=>changeZoom(1.16);
@@ -1251,7 +1259,7 @@ try{initIsland()}catch(error){console.error(error);document.getElementById('load
 function initIsland(){
 const T=THREE,container=document.getElementById('world'),scene=new T.Scene();scene.fog=new T.FogExp2(0xd9ebe5,.012);
 const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.setClearColor(0xd9ebe5,1);container.appendChild(renderer.domElement);
-const camera=new T.PerspectiveCamera(innerWidth<640?48:34,innerWidth/innerHeight,.1,150);let theta=.73,phi=.88,radius=25,targetTheta=theta,targetPhi=phi,targetRadius=radius,target=new T.Vector3(),desiredTarget=new T.Vector3(),offset=new T.Vector2(),desiredOffset=new T.Vector2();
+const camera=new T.PerspectiveCamera(innerWidth<640?48:34,innerWidth/innerHeight,.1,150);let theta=.73,phi=1.35,radius=25,targetTheta=theta,targetPhi=phi,targetRadius=radius,target=new T.Vector3(),desiredTarget=new T.Vector3(),offset=new T.Vector2(),desiredOffset=new T.Vector2();
 const ambient=new T.HemisphereLight(0xfff8df,0x799c89,2.5);scene.add(ambient);const sun=new T.DirectionalLight(0xffe2b7,3.7);sun.position.set(-8,16,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:.5,far:55});sun.shadow.bias=-.0008;sun.shadow.normalBias=.035;scene.add(sun);
 const root=new T.Group();scene.add(root);let seed=382;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}const mat=(c)=>new T.MeshStandardMaterial({color:c,roughness:.95,flatShading:true});const M={sand:mat('#e8c99c'),soil:mat('#aa8d66'),grass:mat('#91ac65'),lightGrass:mat('#a4bb78'),cream:mat('#fff0cd'),orange:mat('#cf7650'),roof:mat('#a8543d'),dark:mat('#386660'),blue:mat('#75a8a1'),wood:mat('#a27b52'),leaf:mat('#648957'),leaf2:mat('#8ca55d'),rock:mat('#b2b4a1'),white:mat('#fff9e7')};
 function mesh(geo,m,parent=root,x=0,y=0,z=0){let a=new T.Mesh(geo,m);a.position.set(x,y,z);a.castShadow=true;a.receiveShadow=true;parent.add(a);return a}
@@ -1590,7 +1598,7 @@ let viewWidth=1,viewHeight=1,viewLeft=0,viewTop=0;
 function measureView(){container.style.top=innerWidth<=640?Math.ceil(document.querySelector('.intro').getBoundingClientRect().bottom+14)+'px':'';const r=container.getBoundingClientRect();viewWidth=r.width;viewHeight=r.height;viewLeft=r.left;viewTop=r.top;camera.aspect=viewWidth/viewHeight;camera.fov=38;camera.updateProjectionMatrix();renderer.setSize(viewWidth,viewHeight);}
 function fitRadius(){return Math.max(42,36/Math.max(camera.aspect,.45));}
 function resize(){measureView();if(!active)overview();else focusBuilding(active)}
-function overview(){measureView();targetTheta=.73;targetPhi=.88;targetRadius=fitRadius();desiredTarget.set(-1.1,.6,-1.5);desiredOffset.set(0,-.065)}
+function overview(){measureView();targetTheta=.73;targetPhi=1.35;targetRadius=fitRadius();desiredTarget.set(-1.1,.6,-1.5);desiredOffset.set(0,-.065)}
 // A detail-panel visit returns to the user's pre-visit view, including chained panels.
 let savedView=null;
 const cameraView=()=>({theta:targetTheta,phi:targetPhi,radius:targetRadius,target:desiredTarget.toArray(),offset:desiredOffset.toArray()});
@@ -1600,9 +1608,9 @@ resetCamera=()=>{savedView=null;overview()};focusBuilding=id=>{measureView();let
 const ray=new T.Raycaster(),pointer=new T.Vector2();function hit(e){const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);return ray.intersectObjects(pickables.filter(o=>{for(let node=o;node;node=node.parent)if(!node.visible)return false;return true}),false)[0]?.object.userData.place||null}
 const pointers=new Map();let gesture=null,moved=false,down=null,panGesture=false;const canvas=renderer.domElement;
 function panView(dx,dy){const scale=2*radius*Math.tan(camera.fov*Math.PI/360)/viewHeight,right=new T.Vector3().setFromMatrixColumn(camera.matrixWorld,0),up=new T.Vector3().setFromMatrixColumn(camera.matrixWorld,1);right.y=0;up.y=0;desiredTarget.addScaledVector(right,-dx*scale).addScaledVector(up,dy*scale);desiredTarget.x=T.MathUtils.clamp(desiredTarget.x,-15,11);desiredTarget.z=T.MathUtils.clamp(desiredTarget.z,-9,9)}
-canvas.tabIndex=0;canvas.setAttribute('aria-label','Island view. Drag or use arrow keys to rotate. Use plus and minus to zoom; Shift-drag, right-drag or Pan view to pan.');canvas.setAttribute('role','img');canvas.addEventListener('contextmenu',e=>e.preventDefault());canvas.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-'].includes(e.key)){e.preventDefault();if(e.shiftKey&&e.key.startsWith('Arrow')){panView(e.key==='ArrowLeft'?32:e.key==='ArrowRight'?-32:0,e.key==='ArrowUp'?32:e.key==='ArrowDown'?-32:0);return}if(e.key==='ArrowLeft')targetTheta+=.16;if(e.key==='ArrowRight')targetTheta-=.16;if(e.key==='ArrowUp')targetPhi=Math.max(.38,targetPhi-.1);if(e.key==='ArrowDown')targetPhi=Math.min(1.25,targetPhi+.1);if(e.key==='+'||e.key==='=')changeZoom(.86);if(e.key==='-')changeZoom(1.16)}});
+canvas.tabIndex=0;canvas.setAttribute('aria-label','Island view. Drag or use arrow keys to rotate. Use plus and minus to zoom; Shift-drag, right-drag or Pan view to pan.');canvas.setAttribute('role','img');canvas.addEventListener('contextmenu',e=>e.preventDefault());canvas.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-'].includes(e.key)){e.preventDefault();if(e.shiftKey&&e.key.startsWith('Arrow')){panView(e.key==='ArrowLeft'?32:e.key==='ArrowRight'?-32:0,e.key==='ArrowUp'?32:e.key==='ArrowDown'?-32:0);return}if(e.key==='ArrowLeft')targetTheta+=.16;if(e.key==='ArrowRight')targetTheta-=.16;if(e.key==='ArrowUp')targetPhi=Math.max(.38,targetPhi-.1);if(e.key==='ArrowDown')targetPhi=Math.min(1.47,targetPhi+.1);if(e.key==='+'||e.key==='=')changeZoom(.86);if(e.key==='-')changeZoom(1.16)}});
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});down={x:e.clientX,y:e.clientY};moved=false;panGesture=cameraPanMode||e.shiftKey||e.button===2||e.button===1;gesture=pointers.size===2?[...pointers.values()]:null;setHover(null);canvas.style.cursor=panGesture?'move':'grabbing'});
-canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)){if(e.pointerType==='mouse')setHover(hit(e));return}const prev=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){const dx=e.clientX-prev.x,dy=e.clientY-prev.y;if(panGesture)panView(dx,dy);else{targetTheta-=dx*.007;targetPhi=T.MathUtils.clamp(targetPhi-dy*.005,.38,1.25)}if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>5)moved=true}else if(pointers.size===2){const now=[...pointers.values()];if(gesture){const dist=a=>Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);changeZoom(dist(gesture)/Math.max(dist(now),1));panView((now[0].x+now[1].x-gesture[0].x-gesture[1].x)/2,(now[0].y+now[1].y-gesture[0].y-gesture[1].y)/2)}gesture=now;moved=true}});
+canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)){if(e.pointerType==='mouse')setHover(hit(e));return}const prev=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){const dx=e.clientX-prev.x,dy=e.clientY-prev.y;if(panGesture)panView(dx,dy);else{targetTheta-=dx*.007;targetPhi=T.MathUtils.clamp(targetPhi-dy*.005,.38,1.47)}if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>5)moved=true}else if(pointers.size===2){const now=[...pointers.values()];if(gesture){const dist=a=>Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);changeZoom(dist(gesture)/Math.max(dist(now),1));panView((now[0].x+now[1].x-gesture[0].x-gesture[1].x)/2,(now[0].y+now[1].y-gesture[0].y-gesture[1].y)/2)}gesture=now;moved=true}});
 canvas.addEventListener('pointerup',e=>{const click=pointers.size===1&&!moved&&e.button===0&&down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6;pointers.delete(e.pointerId);if(click){const id=hit(e);if(id)openPlace(id)}gesture=null;canvas.style.cursor=cameraPanMode?'move':'grab'});canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);gesture=null;moved=true});canvas.addEventListener('pointerleave',()=>{if(!pointers.size)setHover(null)});canvas.addEventListener('wheel',e=>{e.preventDefault();changeZoom(Math.exp(T.MathUtils.clamp(e.deltaY,-120,120)*.0018))},{passive:false});window.addEventListener('resize',resize);
 let time=0,last=0;const v=new T.Vector3();function animate(ms){requestAnimationFrame(animate);let dt=Math.min((ms-last)/1000,.05);last=ms;if(!paused)time+=dt;const ease=1-Math.exp(-dt*6);theta+=(targetTheta-theta)*ease;phi+=(targetPhi-phi)*ease;radius+=(targetRadius-radius)*ease;target.lerp(desiredTarget,ease);offset.lerp(desiredOffset,ease);camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target);camera.setViewOffset(viewWidth,viewHeight,offset.x*viewWidth,offset.y*viewHeight,viewWidth,viewHeight);camera.updateMatrixWorld();
 root.position.y=paused?root.position.y:Math.sin(time*.65)*.085;water.position.y=SEA_LEVEL+root.position.y;updateHarborSignal(dt);updateTraveller(dt);updateTraffic(dt);updateHillside(time);updateAirport(dt);updateCoast(time);
@@ -1658,6 +1666,60 @@ window.islandInfo=()=>({buildings:Object.keys(buildings),meshes:pickables.length
     status.textContent = 'Music is unavailable. Please try again later.';
   });
   sync();
+})();
+</script>
+<script>(() => {
+  const drawer = document.getElementById('building-drawer');
+  const handle = document.getElementById('drawer-handle');
+  const list = document.getElementById('building-list');
+  const mobile = matchMedia('(max-width: 640px)');
+  let expanded = false;
+  let gesture = null;
+  let suppressClick = false;
+  const render = () => {
+    const open = mobile.matches && expanded;
+    drawer.classList.toggle('is-open', open);
+    document.body.classList.toggle('destinations-open', open);
+    handle.setAttribute('aria-expanded', String(open));
+    handle.setAttribute('aria-label', open ? 'Close island destinations' : 'Open island destinations');
+    list.inert = mobile.matches && !open;
+    if (list.inert) list.setAttribute('aria-hidden', 'true');
+    else list.removeAttribute('aria-hidden');
+  };
+  const setOpen = value => { expanded = value; render(); };
+  handle.addEventListener('click', () => {
+    if (suppressClick) { suppressClick = false; return; }
+    setOpen(!expanded);
+  });
+  handle.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    suppressClick = false;
+    gesture = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    handle.setPointerCapture(event.pointerId);
+  });
+  handle.addEventListener('pointerup', event => {
+    if (!gesture || gesture.id !== event.pointerId) return;
+    const dy = event.clientY - gesture.y;
+    const dx = event.clientX - gesture.x;
+    gesture = null;
+    if (Math.abs(dy) > 25 && Math.abs(dy) > Math.abs(dx)) {
+      suppressClick = true;
+      setOpen(dy < 0);
+    }
+  });
+  handle.addEventListener('pointercancel', () => { gesture = null; });
+  handle.addEventListener('wheel', event => {
+    event.preventDefault();
+    if (Math.abs(event.deltaY) > 5) setOpen(event.deltaY < 0);
+  }, { passive: false });
+  list.addEventListener('click', event => {
+    if (mobile.matches && event.target.closest('[data-place]')) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && expanded) { setOpen(false); handle.focus(); }
+  });
+  mobile.addEventListener('change', () => { expanded = false; render(); });
+  render();
 })();
 </script>
 </body></html>
